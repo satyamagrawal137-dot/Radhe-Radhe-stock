@@ -41,362 +41,386 @@
         </div>
     </div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
-        <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
-                    </svg>
-                </div>
-                <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Entry Hatayein?</h3>
-            </div>
-            <p id="confirmText" class="text-sm text-slate-600 mb-6">Kya aap sach mein yeh entry delete karna chahte hain?</p>
-            <div class="flex gap-3 justify-end">
-                <button onclick="closeConfirmModal()" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</button>
-                <button id="confirmDeleteBtn" class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700 transition">Haan, Confirm Karein</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Add / Edit Item Modal -->
-    <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
-        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h3 id="itemModalTitle" class="text-lg font-bold text-slate-900">Naya Jewellery Item Jodein</h3>
-                    <p id="itemModalSubtitle" class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add karein</p>
-                </div>
-                <button onclick="closeItemModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form id="itemForm" class="space-y-4">
-                <input type="hidden" id="editItemId" value="" />
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Item ka Naam *</label>
-                    <input type="text" id="itemNameInput" required placeholder="e.g., Gold Jhumka, Silver Kada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Metal *</label>
-                        <select id="itemMetalInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
-                            <option value="Silver">Silver (Chandi)</option>
-                            <option value="Gold">Gold (Sona)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
-                        <select id="itemUnitInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
-                            <option value="pcs">pcs (Piece)</option>
-                            <option value="jodi">jodi (Pair)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count (26122026)</label>
-                        <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Weight (g)</label>
-                        <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                    </div>
-                </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeItemModal()" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                    <button type="submit" id="itemSubmitBtn" class="flex-1 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 shadow-sm">Item Add Karein</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 border-b border-amber-200/70 bg-white/95 backdrop-blur-md no-print">
-        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md shadow-amber-200">
+    <!-- FRONT OTP LOGIN GATE (Blocks app until OTP login succeeds) -->
+    <section id="otpLoginGate" class="flex min-h-screen items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md rounded-3xl border border-amber-200 bg-white p-7 shadow-xl">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl leading-tight">Radhe Radhe Jewellers</h1>
-                    <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Phone OTP + Firestore Cloud Backup</p>
+                    <h1 class="text-xl font-extrabold text-slate-900">Radhe Radhe Jewellers</h1>
+                    <p class="text-xs font-medium text-amber-700">Andar jaane ke liye Mobile OTP se login karein</p>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                <span id="cloudSyncBadge" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600">Cloud: Offline</span>
-                <div class="flex items-center rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-1.5 shadow-xs">
-                    <button onclick="shiftDate(-1)" title="Pichhla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <div class="flex items-center gap-2 px-2">
-                        <svg class="h-4 w-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <input type="date" id="selectedDate" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none cursor-pointer" />
-                        <span id="selectedDateDDMMYYYY" class="rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-amber-900 border border-amber-200 tabular-nums">26122026</span>
-                    </div>
-                    <button onclick="shiftDate(1)" title="Agla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                </div>
-                <button onclick="goToBaseDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs transition tabular-nums">26122026</button>
-                <button id="logoutBtn" onclick="logoutCloud()" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">Logout</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Print Header -->
-    <div class="hidden print-only px-6 pt-6 pb-2 border-b border-slate-300">
-        <h1 class="text-2xl font-bold text-slate-900">Radhe Radhe Jewellers &mdash; Daily Stock Report</h1>
-        <p id="printDateLabel" class="text-sm text-slate-600 mt-1"></p>
-    </div>
-
-    <!-- Main Container -->
-    <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 space-y-6">
-
-        <!-- Phone OTP Login Card -->
-        <section id="authSection" class="card-shadow rounded-2xl border border-amber-200 bg-white p-5 shadow-sm no-print">
-            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="space-y-4">
                 <div>
-                    <h2 class="text-base font-extrabold text-slate-900">Mobile OTP Login (Cloud Backup &amp; Restore)</h2>
-                    <p class="text-xs text-slate-500">Login karte hi aapka purana Firestore backup load ho jayega aur har change cloud par sync hoga.</p>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (with +91) *</label>
+                    <div class="flex gap-2">
+                        <input id="phoneInput" type="tel" placeholder="+918435752025" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                        <button id="sendOtpBtn" type="button" class="shrink-0 rounded-xl bg-amber-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-amber-700 transition">Send OTP</button>
+                    </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <input id="phoneInput" type="tel" placeholder="+919876543210" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none" />
-                    <button id="sendOtpBtn" type="button" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-amber-700 transition">Send OTP</button>
-                    <input id="otpInput" type="text" maxlength="6" placeholder="6-digit OTP" class="w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:border-amber-500 focus:outline-none" />
-                    <button id="verifyOtpBtn" type="button" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-extrabold text-white hover:bg-slate-800 transition">Verify &amp; Login</button>
-                </div>
-            </div>
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <div id="recaptcha-container"></div>
-                <p id="authMsg" class="text-xs font-semibold text-amber-800"></p>
-            </div>
-        </section>
 
-        <!-- 7-Day Backup Reminder Banner -->
-        <div id="backupReminderBanner" class="hidden no-print items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <svg class="h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
-                </svg>
-                <p id="backupReminderText" class="text-xs sm:text-sm font-medium truncate sm:whitespace-normal"></p>
+                <div id="recaptcha-container" class="flex justify-center"></div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">6-Digit OTP *</label>
+                    <div class="flex gap-2">
+                        <input id="otpInput" type="text" maxlength="6" placeholder="123456" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold tracking-widest text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                        <button id="verifyOtpBtn" type="button" class="shrink-0 rounded-xl bg-slate-900 px-5 py-3 text-xs font-extrabold text-white hover:bg-slate-800 transition">Verify &amp; Enter</button>
+                    </div>
+                </div>
+
+                <p id="authMsg" class="min-h-[1.25rem] text-xs font-semibold text-amber-800"></p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="exportBackupJSON()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition">Backup Now</button>
-                <button onclick="dismissBackupBanner()" title="Dismiss" class="rounded-lg p-1 text-amber-700 hover:bg-amber-200/60 transition">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+        </div>
+    </section>
+
+    <!-- PROTECTED APP SHELL (Hidden until OTP login succeeds) -->
+    <div id="appShell" class="hidden">
+
+        <!-- Custom Confirm Modal -->
+        <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
+            <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                        </svg>
+                    </div>
+                    <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Entry Hatayein?</h3>
+                </div>
+                <p id="confirmText" class="text-sm text-slate-600 mb-6">Kya aap sach mein yeh entry delete karna chahte hain?</p>
+                <div class="flex gap-3 justify-end">
+                    <button onclick="closeConfirmModal()" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</button>
+                    <button id="confirmDeleteBtn" class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700 transition">Haan, Confirm Karein</button>
+                </div>
             </div>
         </div>
 
-        <!-- Summary Cards -->
-        <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Bacha Hua Items</span>
-                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    </span>
+        <!-- Add / Edit Item Modal -->
+        <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
+            <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 id="itemModalTitle" class="text-lg font-bold text-slate-900">Naya Jewellery Item Jodein</h3>
+                        <p id="itemModalSubtitle" class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add karein</p>
+                    </div>
+                    <button onclick="closeItemModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
-                <div id="sumTotalItems" class="text-2xl font-extrabold text-slate-900 tabular-nums sm:text-3xl">0</div>
-                <p class="mt-1 text-xs text-slate-500">Total pcs / jodi stock</p>
-            </div>
-
-            <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Silver (Chandi)</span>
-                    <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">Ag</span>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span id="sumSilverWeight" class="text-2xl font-extrabold text-slate-800 tabular-nums sm:text-3xl">0</span>
-                    <span class="text-sm font-semibold text-slate-500">g</span>
-                </div>
-                <p id="sumSilverKg" class="mt-1 text-xs text-slate-500 tabular-nums">0.000 kg bacha hai</p>
-            </div>
-
-            <div class="card-shadow rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Gold (Sona)</span>
-                    <span class="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">Au</span>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span id="sumGoldWeight" class="text-2xl font-extrabold text-amber-900 tabular-nums sm:text-3xl">0</span>
-                    <span class="text-sm font-semibold text-amber-700">g</span>
-                </div>
-                <p id="sumGoldItems" class="mt-1 text-xs text-amber-700/90 tabular-nums">0 pcs bacha hai</p>
-            </div>
-
-            <div class="card-shadow rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/70 to-white p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-rose-700">Aaj ki Bikri</span>
-                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
-                    </span>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span id="sumTodayOutQty" class="text-2xl font-extrabold text-rose-700 tabular-nums sm:text-3xl">0</span>
-                    <span class="text-xs font-semibold text-rose-600">pcs/jodi</span>
-                </div>
-                <p id="sumTodayOutWeight" class="mt-1 text-xs font-medium text-rose-600 tabular-nums">0 g Sale Out</p>
-            </div>
-        </section>
-
-        <!-- Navigation Tabs & Action Buttons -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
-            <div class="flex flex-wrap rounded-xl bg-slate-200/70 p-1 gap-1">
-                <button id="tabDashboard" onclick="switchTab('dashboard')" class="rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-xs transition">Stock &amp; Entry</button>
-                <button id="tabHistory" onclick="switchTab('history')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Day-by-Day History</button>
-                <button id="tabItems" onclick="switchTab('items')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Manage Items</button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">+ Naya Item</button>
-                <button onclick="syncCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 transition">Cloud Backup Now</button>
-                <button onclick="restoreFromCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100 transition">Cloud Restore</button>
-                <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 transition">Backup JSON</button>
-                <button onclick="triggerRestoreJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition">Restore JSON</button>
-                <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 rounded-xl border border-green-300 bg-green-50 px-3.5 py-2 text-xs font-bold text-green-800 hover:bg-green-100 transition">WhatsApp Summary</button>
-                <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">CSV Report</button>
-                <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">Print</button>
+                <form id="itemForm" class="space-y-4">
+                    <input type="hidden" id="editItemId" value="" />
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Item ka Naam *</label>
+                        <input type="text" id="itemNameInput" required placeholder="e.g., Gold Jhumka, Silver Kada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Metal *</label>
+                            <select id="itemMetalInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                                <option value="Silver">Silver (Chandi)</option>
+                                <option value="Gold">Gold (Sona)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
+                            <select id="itemUnitInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                                <option value="pcs">pcs (Piece)</option>
+                                <option value="jodi">jodi (Pair)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count (26122026)</label>
+                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Weight (g)</label>
+                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="closeItemModal()" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                        <button type="submit" id="itemSubmitBtn" class="flex-1 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 shadow-sm">Item Add Karein</button>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <!-- TAB 1: STOCK & QUICK ENTRY -->
-        <div id="viewDashboard" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div class="lg:col-span-4 no-print">
-                <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-                    <div class="mb-4">
-                        <h2 class="text-base font-extrabold text-slate-900">Quick Entry Form</h2>
-                        <p class="text-xs text-slate-500">Bikri (Sale Out) ya Naya Maal (Stock In) darj karein</p>
+        <!-- Top Header -->
+        <header class="sticky top-0 z-30 border-b border-amber-200/70 bg-white/95 backdrop-blur-md no-print">
+            <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md shadow-amber-200">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/>
+                        </svg>
                     </div>
-                    <div class="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-                        <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white shadow-sm transition">Sale Out (Bikri)</button>
-                        <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Stock In (Naya)</button>
+                    <div>
+                        <h1 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl leading-tight">Radhe Radhe Jewellers</h1>
+                        <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Phone OTP + Firestore Cloud Backup</p>
                     </div>
-                    <form id="entryForm" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Jewellery Item Chunein *</label>
-                            <select id="entryItem" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"></select>
-                            <p id="selectedItemHint" class="mt-1.5 text-[11px] font-medium text-slate-500"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <span id="cloudSyncBadge" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">Cloud: Connected</span>
+                    <div class="flex items-center rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-1.5 shadow-xs">
+                        <button onclick="shiftDate(-1)" title="Pichhla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="flex items-center gap-2 px-2">
+                            <svg class="h-4 w-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <input type="date" id="selectedDate" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none cursor-pointer" />
+                            <span id="selectedDateDDMMYYYY" class="rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-amber-900 border border-amber-200 tabular-nums">26122026</span>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tareekh (DDMMYYYY) *</label>
-                            <div class="flex items-center gap-2">
-                                <input type="date" id="entryDate" required class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                                <span id="entryDateDDMMYYYY" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-extrabold text-slate-800 tabular-nums">26122026</span>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label id="entryQtyLabel" class="block text-xs font-semibold text-slate-700 mb-1">Pieces / Jodi *</label>
-                                <input type="number" id="entryQty" min="1" step="1" required placeholder="e.g. 2" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Wajan (Grams) *</label>
-                                <input type="number" id="entryWeight" min="0.01" step="0.01" required placeholder="e.g. 36.5" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Note (Customer / Bill No.)</label>
-                            <input type="text" id="entryNote" placeholder="Optional: e.g. Ramesh ji, Bill #12" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
-                        </div>
-                        <div id="entryError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"></div>
-                        <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-rose-700 active:scale-[0.99] transition">Sale Out Save Karein (Stock Ghatayein)</button>
-                    </form>
+                        <button onclick="shiftDate(1)" title="Agla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <button onclick="goToBaseDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs transition tabular-nums">26122026</button>
+                    <button id="logoutBtn" onclick="logoutCloud()" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Print Header -->
+        <div class="hidden print-only px-6 pt-6 pb-2 border-b border-slate-300">
+            <h1 class="text-2xl font-bold text-slate-900">Radhe Radhe Jewellers &mdash; Daily Stock Report</h1>
+            <p id="printDateLabel" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <!-- Main Container -->
+        <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 space-y-6">
+
+            <!-- 7-Day Backup Reminder Banner -->
+            <div id="backupReminderBanner" class="hidden no-print items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-xs">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <svg class="h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                    </svg>
+                    <p id="backupReminderText" class="text-xs sm:text-sm font-medium truncate sm:whitespace-normal"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="exportBackupJSON()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition">Backup Now</button>
+                    <button onclick="dismissBackupBanner()" title="Dismiss" class="rounded-lg p-1 text-amber-700 hover:bg-amber-200/60 transition">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
             </div>
 
-            <div class="lg:col-span-8 space-y-6">
-                <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <div class="flex flex-col gap-1 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                            <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock (Current Snapshot)</h2>
-                            <p id="tableDateSubtitle" class="text-xs text-slate-500"></p>
-                        </div>
-                        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-800">
-                            <span class="h-2 w-2 rounded-full bg-amber-500"></span>Low Stock Highlighted
+            <!-- Summary Cards -->
+            <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Bacha Hua Items</span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                         </span>
                     </div>
+                    <div id="sumTotalItems" class="text-2xl font-extrabold text-slate-900 tabular-nums sm:text-3xl">0</div>
+                    <p class="mt-1 text-xs text-slate-500">Total pcs / jodi stock</p>
+                </div>
+
+                <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Silver (Chandi)</span>
+                        <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">Ag</span>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span id="sumSilverWeight" class="text-2xl font-extrabold text-slate-800 tabular-nums sm:text-3xl">0</span>
+                        <span class="text-sm font-semibold text-slate-500">g</span>
+                    </div>
+                    <p id="sumSilverKg" class="mt-1 text-xs text-slate-500 tabular-nums">0.000 kg bacha hai</p>
+                </div>
+
+                <div class="card-shadow rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Gold (Sona)</span>
+                        <span class="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">Au</span>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span id="sumGoldWeight" class="text-2xl font-extrabold text-amber-900 tabular-nums sm:text-3xl">0</span>
+                        <span class="text-sm font-semibold text-amber-700">g</span>
+                    </div>
+                    <p id="sumGoldItems" class="mt-1 text-xs text-amber-700/90 tabular-nums">0 pcs bacha hai</p>
+                </div>
+
+                <div class="card-shadow rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/70 to-white p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-rose-700">Aaj ki Bikri</span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span id="sumTodayOutQty" class="text-2xl font-extrabold text-rose-700 tabular-nums sm:text-3xl">0</span>
+                        <span class="text-xs font-semibold text-rose-600">pcs/jodi</span>
+                    </div>
+                    <p id="sumTodayOutWeight" class="mt-1 text-xs font-medium text-rose-600 tabular-nums">0 g Sale Out</p>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs & Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
+                <div class="flex flex-wrap rounded-xl bg-slate-200/70 p-1 gap-1">
+                    <button id="tabDashboard" onclick="switchTab('dashboard')" class="rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-xs transition">Stock &amp; Entry</button>
+                    <button id="tabHistory" onclick="switchTab('history')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Day-by-Day History</button>
+                    <button id="tabItems" onclick="switchTab('items')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Manage Items</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">+ Naya Item</button>
+                    <button onclick="syncCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 transition">Cloud Backup Now</button>
+                    <button onclick="restoreFromCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100 transition">Cloud Restore</button>
+                    <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 transition">Backup JSON</button>
+                    <button onclick="triggerRestoreJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition">Restore JSON</button>
+                    <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 rounded-xl border border-green-300 bg-green-50 px-3.5 py-2 text-xs font-bold text-green-800 hover:bg-green-100 transition">WhatsApp Summary</button>
+                    <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">CSV Report</button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">Print</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: STOCK & QUICK ENTRY -->
+            <div id="viewDashboard" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="lg:col-span-4 no-print">
+                    <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+                        <div class="mb-4">
+                            <h2 class="text-base font-extrabold text-slate-900">Quick Entry Form</h2>
+                            <p class="text-xs text-slate-500">Bikri (Sale Out) ya Naya Maal (Stock In) darj karein</p>
+                        </div>
+                        <div class="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                            <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white shadow-sm transition">Sale Out (Bikri)</button>
+                            <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Stock In (Naya)</button>
+                        </div>
+                        <form id="entryForm" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jewellery Item Chunein *</label>
+                                <select id="entryItem" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"></select>
+                                <p id="selectedItemHint" class="mt-1.5 text-[11px] font-medium text-slate-500"></p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tareekh (DDMMYYYY) *</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="date" id="entryDate" required class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                    <span id="entryDateDDMMYYYY" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-extrabold text-slate-800 tabular-nums">26122026</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label id="entryQtyLabel" class="block text-xs font-semibold text-slate-700 mb-1">Pieces / Jodi *</label>
+                                    <input type="number" id="entryQty" min="1" step="1" required placeholder="e.g. 2" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Wajan (Grams) *</label>
+                                    <input type="number" id="entryWeight" min="0.01" step="0.01" required placeholder="e.g. 36.5" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Note (Customer / Bill No.)</label>
+                                <input type="text" id="entryNote" placeholder="Optional: e.g. Ramesh ji, Bill #12" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                            </div>
+                            <div id="entryError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"></div>
+                            <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-rose-700 active:scale-[0.99] transition">Sale Out Save Karein (Stock Ghatayein)</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex flex-col gap-1 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock (Current Snapshot)</h2>
+                                <p id="tableDateSubtitle" class="text-xs text-slate-500"></p>
+                            </div>
+                            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-800">
+                                <span class="h-2 w-2 rounded-full bg-amber-500"></span>Low Stock Highlighted
+                            </span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-[640px] text-left text-sm">
+                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-5 py-3">Item</th>
+                                        <th class="px-3 py-3 text-right">Opening</th>
+                                        <th class="px-3 py-3 text-right text-emerald-700">Stock In (+)</th>
+                                        <th class="px-3 py-3 text-right text-rose-700">Sale Out (-)</th>
+                                        <th class="px-5 py-3 text-right bg-amber-50/70 text-amber-900">Bacha Hua Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-900">Aaj ki Entries (Daily Log)</h2>
+                                <p id="todayLogSubtitle" class="text-xs text-slate-500"></p>
+                            </div>
+                            <span id="todayLogCount" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">0 entries</span>
+                        </div>
+                        <div id="todayLogContainer" class="divide-y divide-slate-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: HISTORY -->
+            <div id="viewHistory" class="hidden space-y-4">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Day-by-Day Record (Sabhi Tareekhon ka Hisab)</h2>
+                        <p class="text-xs text-slate-500">Saari bikri aur naya maal tareekh (DDMMYYYY) ke hisab se</p>
+                    </div>
+                    <button onclick="switchTab('dashboard')" class="w-fit rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 no-print">&larr; Wapas Entry Page Par</button>
+                </div>
+                <div id="historyContainer" class="space-y-4"></div>
+            </div>
+
+            <!-- TAB 3: MANAGE ITEMS -->
+            <div id="viewItems" class="hidden space-y-4">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Jewellery Items List (Add / Edit / Delete)</h2>
+                        <p class="text-xs text-slate-500">Item ka naam, metal, unit ya opening stock (26122026) badlein ya naya item jodein</p>
+                    </div>
+                    <div class="flex items-center gap-2 no-print">
+                        <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 transition">+ Naya Item Jodein</button>
+                        <button onclick="switchTab('dashboard')" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">&larr; Wapas Stock</button>
+                    </div>
+                </div>
+                <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[640px] text-left text-sm">
                             <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                                 <tr>
-                                    <th class="px-5 py-3">Item</th>
-                                    <th class="px-3 py-3 text-right">Opening</th>
-                                    <th class="px-3 py-3 text-right text-emerald-700">Stock In (+)</th>
-                                    <th class="px-3 py-3 text-right text-rose-700">Sale Out (-)</th>
-                                    <th class="px-5 py-3 text-right bg-amber-50/70 text-amber-900">Bacha Hua Stock</th>
+                                    <th class="px-5 py-3">Item Name</th>
+                                    <th class="px-3 py-3">Metal</th>
+                                    <th class="px-3 py-3">Unit</th>
+                                    <th class="px-3 py-3 text-right">Opening Stock</th>
+                                    <th class="px-5 py-3 text-right no-print">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="stockTableBody" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="manageItemsTableBody" class="divide-y divide-slate-100"></tbody>
                         </table>
                     </div>
                 </div>
-
-                <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-                        <div>
-                            <h2 class="text-base font-extrabold text-slate-900">Aaj ki Entries (Daily Log)</h2>
-                            <p id="todayLogSubtitle" class="text-xs text-slate-500"></p>
-                        </div>
-                        <span id="todayLogCount" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">0 entries</span>
-                    </div>
-                    <div id="todayLogContainer" class="divide-y divide-slate-100"></div>
-                </div>
             </div>
-        </div>
+        </main>
 
-        <!-- TAB 2: HISTORY -->
-        <div id="viewHistory" class="hidden space-y-4">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Day-by-Day Record (Sabhi Tareekhon ka Hisab)</h2>
-                    <p class="text-xs text-slate-500">Saari bikri aur naya maal tareekh (DDMMYYYY) ke hisab se</p>
-                </div>
-                <button onclick="switchTab('dashboard')" class="w-fit rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 no-print">&larr; Wapas Entry Page Par</button>
-            </div>
-            <div id="historyContainer" class="space-y-4"></div>
-        </div>
-
-        <!-- TAB 3: MANAGE ITEMS -->
-        <div id="viewItems" class="hidden space-y-4">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Jewellery Items List (Add / Edit / Delete)</h2>
-                    <p class="text-xs text-slate-500">Item ka naam, metal, unit ya opening stock (26122026) badlein ya naya item jodein</p>
-                </div>
-                <div class="flex items-center gap-2 no-print">
-                    <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 transition">+ Naya Item Jodein</button>
-                    <button onclick="switchTab('dashboard')" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">&larr; Wapas Stock</button>
-                </div>
-            </div>
-            <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full min-w-[640px] text-left text-sm">
-                        <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                            <tr>
-                                <th class="px-5 py-3">Item Name</th>
-                                <th class="px-3 py-3">Metal</th>
-                                <th class="px-3 py-3">Unit</th>
-                                <th class="px-3 py-3 text-right">Opening Stock</th>
-                                <th class="px-5 py-3 text-right no-print">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="manageItemsTableBody" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer class="mx-auto max-w-7xl px-4 pb-8 pt-2 text-center text-xs text-slate-400 no-print">
-        Radhe Radhe Jewellers &bull; LocalStorage + Firebase Phone OTP + Firestore Cloud Backup
-    </footer>
+        <footer class="mx-auto max-w-7xl px-4 pb-8 pt-2 text-center text-xs text-slate-400 no-print">
+            Radhe Radhe Jewellers &bull; Front Phone OTP Gate &bull; Firestore Cloud Backup
+        </footer>
+    </div>
 
     <script>
         const STORAGE_KEY_ITEMS = 'jewellery_stock_items_v1';
@@ -421,6 +445,21 @@
         let pendingConfirmAction = null;
         let cloudHooks = { save: async () => {}, restore: async () => false, logout: async () => {} };
 
+        function setAuthenticatedUI(isAuthed, label = 'Cloud: Connected') {
+            const gate = document.getElementById('otpLoginGate');
+            const shell = document.getElementById('appShell');
+            const badge = document.getElementById('cloudSyncBadge');
+            if (isAuthed) {
+                gate.classList.add('hidden');
+                shell.classList.remove('hidden');
+                badge.textContent = label;
+                badge.className = 'rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800';
+            } else {
+                shell.classList.add('hidden');
+                gate.classList.remove('hidden');
+            }
+        }
+
         function formatWeight(num) {
             const val = Number(num) || 0;
             return Number.isInteger(val) ? String(val) : val.toFixed(2).replace(/\.?0+$/, '');
@@ -435,9 +474,7 @@
         function saveState(syncCloud = true) {
             localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
             localStorage.setItem(STORAGE_KEY_TXNS, JSON.stringify(transactions));
-            if (syncCloud) {
-                cloudHooks.save().catch(() => {});
-            }
+            if (syncCloud) cloudHooks.save().catch(() => {});
         }
 
         function loadState() {
@@ -473,10 +510,8 @@
             const banner = document.getElementById('backupReminderBanner');
             const text = document.getElementById('backupReminderText');
             if (!banner || !text) return;
-
             const lastBackupStr = localStorage.getItem(STORAGE_KEY_LAST_BACKUP);
             const sevenDaysMs = BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000;
-
             if (!lastBackupStr) {
                 if (transactions.length > 0) {
                     text.textContent = 'Aapne abhi tak JSON backup download nahi kiya hai. Data safe rakhne ke liye backup le lein.';
@@ -486,7 +521,6 @@
                 }
                 return;
             }
-
             const elapsedMs = Date.now() - Number(lastBackupStr);
             if (elapsedMs >= sevenDaysMs) {
                 const daysAgo = Math.floor(elapsedMs / (24 * 60 * 60 * 1000));
@@ -553,21 +587,12 @@
             reader.readAsText(file);
         });
 
-        async function syncCloudNow() {
-            await cloudHooks.save();
-        }
-
+        async function syncCloudNow() { await cloudHooks.save(); }
         async function restoreFromCloudNow() {
             const ok = await cloudHooks.restore();
-            if (ok) {
-                populateItemDropdown();
-                renderAll();
-            }
+            if (ok) { populateItemDropdown(); renderAll(); }
         }
-
-        async function logoutCloud() {
-            await cloudHooks.logout();
-        }
+        async function logoutCloud() { await cloudHooks.logout(); }
 
         function getItemSnapshotForDate(item, dateStr) {
             let openingQty = Number(item.openingQty) || 0;
@@ -872,46 +897,4 @@
             const name = document.getElementById('itemNameInput').value.trim();
             const metal = document.getElementById('itemMetalInput').value;
             const unit = document.getElementById('itemUnitInput').value;
-            const qty = parseInt(document.getElementById('itemQtyInput').value, 10) || 0;
-            const weight = parseFloat(document.getElementById('itemWeightInput').value) || 0;
-            if (!name) return;
-            if (editId) {
-                const idx = items.findIndex(i => i.id === editId);
-                if (idx !== -1) {
-                    items[idx] = { ...items[idx], name, metal, unit, openingQty: qty, openingWeight: weight };
-                    transactions.forEach(t => { if (t.itemId === editId) t.itemName = name; });
-                    saveState(true); populateItemDropdown(); renderAll(); closeItemModal(); showToast(`${name} update ho gaya!`);
-                }
-            } else {
-                const newItem = { id: 'item_' + Date.now(), name, metal, unit, openingQty: qty, openingWeight: weight };
-                items.push(newItem);
-                saveState(true); populateItemDropdown(); document.getElementById('entryItem').value = newItem.id; renderAll(); closeItemModal(); showToast(`${name} list mein jud gaya!`);
-            }
-        });
-
-        document.getElementById('entryForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const errBox = document.getElementById('entryError');
-            errBox.classList.add('hidden');
-            const item = items.find(i => i.id === document.getElementById('entryItem').value);
-            const date = document.getElementById('entryDate').value;
-            const qty = parseInt(document.getElementById('entryQty').value, 10);
-            const weight = parseFloat(document.getElementById('entryWeight').value);
-            const note = document.getElementById('entryNote').value.trim();
-            if (!item || !date || isNaN(qty) || qty <= 0 || isNaN(weight) || weight <= 0) {
-                errBox.textContent = 'Kripya sahi pieces aur wajan (grams) darj karein.'; errBox.classList.remove('hidden'); return;
-            }
-            if (entryType === 'OUT') {
-                const snap = getItemSnapshotForDate(item, date);
-                if (qty > snap.remainingQty) {
-                    errBox.textContent = `Itna stock available nahi hai! Sirf ${snap.remainingQty} ${item.unit} bache hain.`; errBox.classList.remove('hidden'); return;
-                }
-            }
-            const timeLabel = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-            transactions.push({ id: 'txn_' + Date.now() + '_' + Math.floor(Math.random() * 1000), itemId: item.id, itemName: item.name, type: entryType, date, qty, weight, note, timeLabel, createdAt: Date.now() });
-            saveState(true);
-            selectedDate = date;
-            document.getElementById('selectedDate').value = selectedDate;
-            document.getElementById('entryQty').value = ''; document.getElementById('entryWeight').value = ''; document.getElementById('entryNote').value = '';
-            renderAll();
-            showToast(entryType === 'OUT' ? `${qty} ${item.unit} ${item.name} Sale Out saved!` : `${q
+            const qty = parseInt(document
