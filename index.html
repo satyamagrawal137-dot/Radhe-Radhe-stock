@@ -985,6 +985,40 @@
             });
 
             auth.onAuthStateChanged(async (user) => {
+    if (user) {
+        setAuthenticatedUI(true, 'Cloud: Connected');
+        try {
+            const doc = await db.collection('users').doc(user.uid).collection('stock').doc('state').get();
+            if (doc.exists) {
+                const d = doc.data() || {};
+                // Agar cloud par data hai toh load karein
+                items = Array.isArray(d.items) ? d.items : [...DEFAULT_ITEMS];
+                transactions = Array.isArray(d.transactions) ? d.transactions : [];
+            } else {
+                // Naye user ke liye bilkul fresh blank state
+                items = [...DEFAULT_ITEMS];
+                transactions = [];
+            }
+            saveState(false); // Local state sync karein par cloud loop na chalayein
+        } catch (err) {
+            console.error("Cloud data fetch error:", err);
+        }
+        populateItemDropdown();
+        renderAll();
+    } else {
+        setAuthenticatedUI(false, 'Cloud: Logged Out');
+        
+        // Logout hone par browser aur local storage se purana data turant saaf karein
+        items = [...DEFAULT_ITEMS];
+        transactions = [];
+        localStorage.removeItem(STORAGE_KEY_ITEMS);
+        localStorage.removeItem(STORAGE_KEY_TXNS);
+        
+        populateItemDropdown();
+        renderAll();
+    }
+});
+(async (user) => {
                 if (user) {
                     setAuthenticatedUI(true, 'Cloud: Connected');
                     try {
