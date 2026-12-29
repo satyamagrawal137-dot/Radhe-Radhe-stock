@@ -101,7 +101,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h3 id="itemModalTitle" class="text-lg font-bold text-slate-900">Naya Jewellery Item Jodein</h3>
-                        <p class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add/edit karein</p>
+                        <p class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add/edit karein (Stock NIL shuru hota hai)</p>
                     </div>
                     <button type="button" onclick="closeItemModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">✕</button>
                 </div>
@@ -109,7 +109,7 @@
                     <input type="hidden" id="editItemId" value="" />
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Item ka Naam *</label>
-                        <input type="text" id="itemNameInput" required placeholder="e.g., Gold Jhumka, Silver Kada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
+                        <input type="text" id="itemNameInput" required placeholder="e.g., Payal, Silver Ring, Gold Jhumka" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
@@ -127,20 +127,6 @@
                             </select>
                         </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count</label>
-                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Weight (g)</label>
-                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Date</label>
-                            <input type="date" id="itemOpeningDateInput" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs" />
-                        </div>
-                    </div>
                     <div class="flex gap-3 pt-2">
                         <button type="button" onclick="closeItemModal()" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
                         <button type="submit" id="itemSubmitBtn" class="flex-1 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700">Save Item</button>
@@ -154,7 +140,7 @@
             <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
                     <h1 class="text-lg font-extrabold text-slate-900 sm:text-xl">Radhe Radhe Jewellers</h1>
-                    <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Auth + Firestore Cloud Backup</p>
+                    <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Day-to-Day Stock + Cloud Backup</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
@@ -163,11 +149,11 @@
                         <button type="button" onclick="shiftDate(-1)" class="rounded-lg px-2 py-1 font-bold text-amber-800 hover:bg-amber-200/60">‹</button>
                         <div class="flex items-center gap-2 px-2">
                             <input type="date" id="selectedDate" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none" />
-                            <span id="selectedDateDDMMYYYY" class="rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-amber-900 border border-amber-200 tabular-nums">26122026</span>
+                            <span id="selectedDateDDMMYYYY" class="rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-amber-900 border border-amber-200 tabular-nums">29122026</span>
                         </div>
                         <button type="button" onclick="shiftDate(1)" class="rounded-lg px-2 py-1 font-bold text-amber-800 hover:bg-amber-200/60">›</button>
                     </div>
-                    <button type="button" onclick="goToBaseDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 tabular-nums">26122026</button>
+                    <button type="button" onclick="goToTodayDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 tabular-nums">Aaj ki Date</button>
                     <button type="button" id="logoutBtn" onclick="logoutCloud()" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100">Logout</button>
                 </div>
             </div>
@@ -247,11 +233,11 @@
                 <div class="lg:col-span-4 no-print">
                     <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-5">
                         <h2 class="text-base font-extrabold text-slate-900 mb-1">Quick Entry Form</h2>
-                        <p class="text-xs text-slate-500 mb-4">Bikri (Sale Out) ya Naya Maal (Stock In) darj karein</p>
+                        <p class="text-xs text-slate-500 mb-4">Stock In (+) se jodein, Sale Out (-) se ghatayein</p>
 
                         <div class="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-                            <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white">Sale Out (Bikri)</button>
-                            <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="rounded-lg py-2.5 text-sm font-semibold text-slate-600">Stock In (Naya)</button>
+                            <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="rounded-lg bg-emerald-600 py-2.5 text-sm font-bold text-white">Stock In (Jodein)</button>
+                            <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="rounded-lg py-2.5 text-sm font-semibold text-slate-600">Sale Out (Bikri)</button>
                         </div>
 
                         <form id="entryForm" class="space-y-4">
@@ -264,7 +250,7 @@
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Tareekh (DDMMYYYY) *</label>
                                 <div class="flex items-center gap-2">
                                     <input type="date" id="entryDate" required class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900" />
-                                    <span id="entryDateDDMMYYYY" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-extrabold text-slate-800 tabular-nums">26122026</span>
+                                    <span id="entryDateDDMMYYYY" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-extrabold text-slate-800 tabular-nums">29122026</span>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
@@ -282,7 +268,7 @@
                                 <input type="text" id="entryNote" placeholder="Optional" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900" />
                             </div>
                             <div id="entryError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"></div>
-                            <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-rose-700">Sale Out Save Karein</button>
+                            <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700">Stock In Save Karein</button>
                         </form>
                     </div>
                 </div>
@@ -290,7 +276,7 @@
                 <div class="lg:col-span-8 space-y-6">
                     <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white">
                         <div class="border-b border-slate-100 px-5 py-4">
-                            <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock</h2>
+                            <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock (Day-to-Day)</h2>
                             <p id="tableDateSubtitle" class="text-xs text-slate-500"></p>
                         </div>
                         <div class="overflow-x-auto">
@@ -298,7 +284,7 @@
                                 <thead class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
                                     <tr>
                                         <th class="px-5 py-3">Item</th>
-                                        <th class="px-3 py-3 text-right">Opening</th>
+                                        <th class="px-3 py-3 text-right">Pichla Bacha (Opening)</th>
                                         <th class="px-3 py-3 text-right text-emerald-700">Stock In (+)</th>
                                         <th class="px-3 py-3 text-right text-rose-700">Sale Out (-)</th>
                                         <th class="px-5 py-3 text-right bg-amber-50/70 text-amber-900">Bacha Hua Stock</th>
@@ -312,7 +298,7 @@
                     <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white">
                         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                             <div>
-                                <h2 class="text-base font-extrabold text-slate-900">Aaj ki Entries</h2>
+                                <h2 class="text-base font-extrabold text-slate-900">Chuni Hui Tareekh ki Entries</h2>
                                 <p id="todayLogSubtitle" class="text-xs text-slate-500"></p>
                             </div>
                             <span id="todayLogCount" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">0 entries</span>
@@ -348,7 +334,7 @@
                                     <th class="px-5 py-3">Item Name</th>
                                     <th class="px-3 py-3">Metal</th>
                                     <th class="px-3 py-3">Unit</th>
-                                    <th class="px-3 py-3 text-right">Opening Stock</th>
+                                    <th class="px-3 py-3 text-right">Status</th>
                                     <th class="px-5 py-3 text-right no-print">Actions</th>
                                 </tr>
                             </thead>
@@ -371,25 +357,29 @@
             measurementId: "G-ZF0N9D8F7B"
         };
 
-        const STORAGE_KEY_ITEMS = 'jewellery_stock_items_v1';
-        const STORAGE_KEY_TXNS = 'jewellery_stock_txns_v1';
-        const STORAGE_KEY_LAST_BACKUP = 'jewellery_last_backup_at_v1';
-        const BASE_DATE = '2026-12-26';
-        const DEFAULT_OPENING_DATE = '2026-12-25';
+        const STORAGE_KEY_ITEMS = 'jewellery_stock_items_v2';
+        const STORAGE_KEY_TXNS = 'jewellery_stock_txns_v2';
+        const STORAGE_KEY_LAST_BACKUP = 'jewellery_last_backup_at_v2';
 
+        function getTodayISO() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        // Sirf product names saved hain; opening stock NIL (0) rahega
         const DEFAULT_ITEMS = [
-            { id: 'payal', name: 'Payal', metal: 'Silver', unit: 'pcs', openingQty: 25, openingWeight: 900, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'bichhiya', name: 'Bichhiya (Jodi)', metal: 'Silver', unit: 'jodi', openingQty: 50, openingWeight: 450, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'silver_ring', name: 'Silver Ring', metal: 'Silver', unit: 'pcs', openingQty: 40, openingWeight: 550, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'hand_chain', name: 'Hand Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 20, openingWeight: 450, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'neck_chain', name: 'Neck Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 18, openingWeight: 560, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'gold_nose_pin', name: 'Gold Nose Pin', metal: 'Gold', unit: 'pcs', openingQty: 60, openingWeight: 6, openingDate: DEFAULT_OPENING_DATE }
+            { id: 'payal', name: 'Payal', metal: 'Silver', unit: 'pcs', openingQty: 0, openingWeight: 0 },
+            { id: 'bichhiya', name: 'Bichhiya (Jodi)', metal: 'Silver', unit: 'jodi', openingQty: 0, openingWeight: 0 },
+            { id: 'silver_ring', name: 'Silver Ring', metal: 'Silver', unit: 'pcs', openingQty: 0, openingWeight: 0 },
+            { id: 'hand_chain', name: 'Hand Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 0, openingWeight: 0 },
+            { id: 'neck_chain', name: 'Neck Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 0, openingWeight: 0 },
+            { id: 'gold_nose_pin', name: 'Gold Nose Pin', metal: 'Gold', unit: 'pcs', openingQty: 0, openingWeight: 0 }
         ];
 
         let items = [];
         let transactions = [];
-        let selectedDate = BASE_DATE;
-        let entryType = 'OUT';
+        let selectedDate = getTodayISO();
+        let entryType = 'IN';
         let pendingConfirmAction = null;
         let auth = null;
         let db = null;
@@ -419,11 +409,14 @@
         }
 
         function normalizeItems(arr) {
-            return (Array.isArray(arr) ? arr : DEFAULT_ITEMS).map((item) => ({
-                ...item,
-                openingQty: Number(item.openingQty) || 0,
-                openingWeight: Number(item.openingWeight) || 0,
-                openingDate: item.openingDate || DEFAULT_OPENING_DATE
+            const list = Array.isArray(arr) && arr.length ? arr : DEFAULT_ITEMS;
+            return list.map((item) => ({
+                id: item.id,
+                name: item.name,
+                metal: item.metal === 'Gold' ? 'Gold' : 'Silver',
+                unit: item.unit === 'jodi' ? 'jodi' : 'pcs',
+                openingQty: 0,
+                openingWeight: 0
             }));
         }
 
@@ -501,8 +494,8 @@
                 return;
             }
             const data = doc.data() || {};
-            if (Array.isArray(data.items)) items = normalizeItems(data.items);
-            if (Array.isArray(data.transactions)) transactions = data.transactions;
+            items = normalizeItems(data.items);
+            transactions = Array.isArray(data.transactions) ? data.transactions : [];
             saveState(false);
             populateItemDropdown();
             renderAll();
@@ -518,41 +511,26 @@
             setAuthenticatedUI(false, 'Cloud: Logged Out');
         }
 
-        // Day-to-day stock snapshot: openingDate se pehle sab 0, uske baad IN (+) / OUT (-) carry-forward
+        // Exact Day-to-Day Snapshot:
+        // opening = pichli sab dates ka net balance (IN - OUT)
+        // in = selectedDate ka IN, out = selectedDate ka OUT
+        // remaining = opening + in - out
         function getItemSnapshotForDate(item, dateStr) {
-            const startDate = item.openingDate || DEFAULT_OPENING_DATE;
-
-            if (dateStr < startDate) {
-                return {
-                    openingQty: 0,
-                    openingWeight: 0,
-                    inQty: 0,
-                    inWeight: 0,
-                    outQty: 0,
-                    outWeight: 0,
-                    remainingQty: 0,
-                    remainingWeight: 0
-                };
-            }
-
-            let runningQty = Number(item.openingQty) || 0;
-            let runningWeight = Number(item.openingWeight) || 0;
+            let beforeQty = 0, beforeWeight = 0;
             let inQty = 0, inWeight = 0, outQty = 0, outWeight = 0;
 
             for (const t of transactions) {
-                if (t.itemId !== item.id) continue;
-                if (t.date < startDate) continue;
-
+                if (t.itemId !== item.id || !t.date) continue;
                 const q = Number(t.qty) || 0;
                 const w = Number(t.weight) || 0;
 
                 if (t.date < dateStr) {
                     if (t.type === 'IN') {
-                        runningQty += q;
-                        runningWeight += w;
+                        beforeQty += q;
+                        beforeWeight += w;
                     } else {
-                        runningQty -= q;
-                        runningWeight -= w;
+                        beforeQty -= q;
+                        beforeWeight -= w;
                     }
                 } else if (t.date === dateStr) {
                     if (t.type === 'IN') {
@@ -565,8 +543,10 @@
                 }
             }
 
-            const openingQty = Math.max(0, runningQty);
-            const openingWeight = Math.max(0, runningWeight);
+            const openingQty = Math.max(0, beforeQty);
+            const openingWeight = Math.max(0, beforeWeight);
+            const remainingQty = Math.max(0, beforeQty + inQty - outQty);
+            const remainingWeight = Math.max(0, beforeWeight + inWeight - outWeight);
 
             return {
                 openingQty,
@@ -575,8 +555,8 @@
                 inWeight,
                 outQty,
                 outWeight,
-                remainingQty: Math.max(0, openingQty + inQty - outQty),
-                remainingWeight: Math.max(0, openingWeight + inWeight - outWeight)
+                remainingQty,
+                remainingWeight
             };
         }
 
@@ -599,7 +579,7 @@
                 `*Radhe Radhe Jewellers — Stock Report (${ddmmyyyy})*`,
                 `Silver bacha: ${formatWeight(silverW)} g (${(silverW / 1000).toFixed(3)} kg)`,
                 `Gold bacha: ${formatWeight(goldW)} g`,
-                `Aaj ki Bikri: ${outQty} pcs/jodi (${formatWeight(outW)} g)`,
+                `Chuni Hui Date Bikri: ${outQty} pcs/jodi (${formatWeight(outW)} g)`,
                 ``,
                 ...lines
             ].join('\n');
@@ -640,18 +620,18 @@
 
         function setEntryType(type) {
             entryType = type;
-            const isOut = type === 'OUT';
-            document.getElementById('btnTypeOut').className = isOut
-                ? 'rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white'
-                : 'rounded-lg py-2.5 text-sm font-semibold text-slate-600';
-            document.getElementById('btnTypeIn').className = !isOut
+            const isIn = type === 'IN';
+            document.getElementById('btnTypeIn').className = isIn
                 ? 'rounded-lg bg-emerald-600 py-2.5 text-sm font-bold text-white'
                 : 'rounded-lg py-2.5 text-sm font-semibold text-slate-600';
+            document.getElementById('btnTypeOut').className = !isIn
+                ? 'rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white'
+                : 'rounded-lg py-2.5 text-sm font-semibold text-slate-600';
             const btn = document.getElementById('entrySubmitBtn');
-            btn.className = isOut
-                ? 'w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-rose-700'
-                : 'w-full rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700';
-            btn.textContent = isOut ? 'Sale Out Save Karein' : 'Stock In Save Karein';
+            btn.className = isIn
+                ? 'w-full rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700'
+                : 'w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-rose-700';
+            btn.textContent = isIn ? 'Stock In Save Karein' : 'Sale Out Save Karein';
         }
 
         function switchTab(tab) {
@@ -674,20 +654,22 @@
             document.getElementById('entryDateDDMMYYYY').textContent = formatDisplayDate(entryDateVal);
         }
 
-        function shiftDate(days) {
-            const d = new Date(selectedDate + 'T00:00:00');
-            d.setDate(d.getDate() + days);
-            selectedDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        function setActiveDate(isoDate) {
+            selectedDate = isoDate || getTodayISO();
             document.getElementById('selectedDate').value = selectedDate;
             document.getElementById('entryDate').value = selectedDate;
             renderAll();
         }
 
-        function goToBaseDate() {
-            selectedDate = BASE_DATE;
-            document.getElementById('selectedDate').value = selectedDate;
-            document.getElementById('entryDate').value = selectedDate;
-            renderAll();
+        function shiftDate(days) {
+            const d = new Date(selectedDate + 'T00:00:00');
+            d.setDate(d.getDate() + days);
+            const nextIso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            setActiveDate(nextIso);
+        }
+
+        function goToTodayDate() {
+            setActiveDate(getTodayISO());
         }
 
         function populateItemDropdown() {
@@ -702,9 +684,10 @@
             const item = items.find((i) => i.id === document.getElementById('entryItem').value);
             const hint = document.getElementById('selectedItemHint');
             if (!item) { hint.textContent = ''; return; }
-            const snap = getItemSnapshotForDate(item, document.getElementById('entryDate').value || selectedDate);
+            const targetDate = document.getElementById('entryDate').value || selectedDate;
+            const snap = getItemSnapshotForDate(item, targetDate);
             document.getElementById('entryQtyLabel').textContent = item.unit === 'jodi' ? 'Jodi Count *' : 'Pieces Count *';
-            hint.textContent = `Available: ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g (Open: ${formatDisplayDate(item.openingDate || DEFAULT_OPENING_DATE)})`;
+            hint.textContent = `Date ${formatDisplayDate(targetDate)} Available: ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g`;
         }
 
         function checkBackupReminder() {
@@ -752,7 +735,7 @@
             syncDateBadges();
             const ddmmyyyy = formatDisplayDate(selectedDate);
             document.getElementById('printDateLabel').textContent = `Date: ${ddmmyyyy}`;
-            document.getElementById('tableDateSubtitle').textContent = `Hisab for ${ddmmyyyy}`;
+            document.getElementById('tableDateSubtitle').textContent = `Hisab for ${ddmmyyyy} (Opening = pichli date ka bacha hua)`;
             document.getElementById('todayLogSubtitle').textContent = `Entries on ${ddmmyyyy}`;
 
             let totalItems = 0, silverW = 0, goldW = 0, goldQty = 0, outQty = 0, outW = 0;
@@ -761,21 +744,21 @@
 
             items.forEach((item) => {
                 const snap = getItemSnapshotForDate(item, selectedDate);
-                totalItems += Math.max(0, snap.remainingQty);
+                totalItems += snap.remainingQty;
                 if (item.metal === 'Silver') silverW += snap.remainingWeight;
-                else { goldW += snap.remainingWeight; goldQty += Math.max(0, snap.remainingQty); }
+                else { goldW += snap.remainingWeight; goldQty += snap.remainingQty; }
                 outQty += snap.outQty;
                 outW += snap.outWeight;
 
-                const isLow = snap.remainingQty <= 5;
+                const isZero = snap.remainingQty === 0 && snap.remainingWeight === 0;
                 const tr = document.createElement('tr');
-                tr.className = isLow ? 'bg-rose-50/40' : 'hover:bg-slate-50/80';
+                tr.className = isZero ? 'hover:bg-slate-50/60' : 'bg-amber-50/20 hover:bg-slate-50/80';
                 tr.innerHTML = `
                     <td class="px-5 py-3.5 font-bold text-slate-900">${item.name} <span class="ml-1 rounded-full px-2 py-0.5 text-[10px] ${item.metal === 'Gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${item.metal}</span></td>
                     <td class="px-3 py-3.5 text-right tabular-nums">${snap.openingQty} ${item.unit}<div class="text-xs text-slate-500">${formatWeight(snap.openingWeight)} g</div></td>
-                    <td class="px-3 py-3.5 text-right tabular-nums text-emerald-700">${snap.inQty > 0 ? `+${snap.inQty} ${item.unit}` : '—'}</td>
-                    <td class="px-3 py-3.5 text-right tabular-nums text-rose-700">${snap.outQty > 0 ? `-${snap.outQty} ${item.unit}` : '—'}</td>
-                    <td class="px-5 py-3.5 text-right bg-amber-50/40 tabular-nums font-extrabold ${isLow ? 'text-rose-700' : 'text-amber-900'}">${snap.remainingQty} ${item.unit}<div class="text-xs font-semibold">${formatWeight(snap.remainingWeight)} g</div></td>
+                    <td class="px-3 py-3.5 text-right tabular-nums text-emerald-700">${snap.inQty > 0 ? `+${snap.inQty} ${item.unit} (${formatWeight(snap.inWeight)} g)` : '0'}</td>
+                    <td class="px-3 py-3.5 text-right tabular-nums text-rose-700">${snap.outQty > 0 ? `-${snap.outQty} ${item.unit} (${formatWeight(snap.outWeight)} g)` : '0'}</td>
+                    <td class="px-5 py-3.5 text-right bg-amber-50/40 tabular-nums font-extrabold ${isZero ? 'text-slate-500' : 'text-amber-900'}">${snap.remainingQty} ${item.unit}<div class="text-xs font-semibold">${formatWeight(snap.remainingWeight)} g</div></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -807,7 +790,7 @@
                 return `
                     <div class="flex items-center justify-between gap-3 px-5 py-3.5">
                         <div>
-                            <span class="rounded px-2 py-0.5 text-[10px] font-extrabold uppercase ${isOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOut ? 'Sale Out' : 'Stock In'}</span>
+                            <span class="rounded px-2 py-0.5 text-[10px] font-extrabold uppercase ${isOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOut ? 'Sale Out (-)' : 'Stock In (+)'}</span>
                             <span class="ml-2 font-bold text-slate-900">${item ? item.name : 'Item'}</span>
                             <span class="ml-2 text-xs text-slate-600">${t.qty} ${item ? item.unit : 'pcs'} • ${formatWeight(t.weight)} g</span>
                             ${t.note ? `<span class="ml-2 text-xs text-amber-800">(${t.note})</span>` : ''}
@@ -829,11 +812,14 @@
             const dates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
             container.innerHTML = dates.map((d) => `
                 <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                    <div class="bg-slate-50 px-5 py-3 font-extrabold text-sm text-slate-900 tabular-nums">${formatDisplayDate(d)}</div>
+                    <div class="flex items-center justify-between bg-slate-50 px-5 py-3 font-extrabold text-sm text-slate-900 tabular-nums">
+                        <span>${formatDisplayDate(d)}</span>
+                        <button type="button" onclick="setActiveDate('${d}'); switchTab('dashboard');" class="text-xs font-bold text-amber-700 hover:underline">Is Date Ka Stock Dekhein →</button>
+                    </div>
                     <div class="divide-y divide-slate-100">
                         ${grouped[d].map((t) => {
                             const item = items.find((i) => i.id === t.itemId);
-                            return `<div class="flex items-center justify-between px-5 py-3 text-sm"><span><b>${item ? item.name : 'Item'}</b> — ${t.type} ${t.qty} (${formatWeight(t.weight)} g)</span><button type="button" onclick="askDeleteTxn('${t.id}')" class="text-xs font-bold text-rose-600">Delete</button></div>`;
+                            return `<div class="flex items-center justify-between px-5 py-3 text-sm"><span><b>${item ? item.name : 'Item'}</b> — ${t.type === 'IN' ? 'Stock In (+)' : 'Sale Out (-)'} ${t.qty} (${formatWeight(t.weight)} g)</span><button type="button" onclick="askDeleteTxn('${t.id}')" class="text-xs font-bold text-rose-600">Delete</button></div>`;
                         }).join('')}
                     </div>
                 </div>
@@ -847,7 +833,7 @@
                     <td class="px-5 py-3.5 font-bold text-slate-900">${item.name}</td>
                     <td class="px-3 py-3.5">${item.metal}</td>
                     <td class="px-3 py-3.5">${item.unit}</td>
-                    <td class="px-3 py-3.5 text-right tabular-nums">${item.openingQty} ${item.unit} (${formatWeight(item.openingWeight)} g)<div class="text-xs text-slate-500">Open: ${formatDisplayDate(item.openingDate || DEFAULT_OPENING_DATE)}</div></td>
+                    <td class="px-3 py-3.5 text-right text-xs text-slate-500">NIL (Day-to-Day Entry)</td>
                     <td class="px-5 py-3.5 text-right no-print">
                         <button type="button" onclick="openEditItemModal('${item.id}')" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Edit</button>
                         <button type="button" onclick="askDeleteItem('${item.id}')" class="ml-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">Delete</button>
@@ -891,7 +877,6 @@
             document.getElementById('editItemId').value = '';
             document.getElementById('itemModalTitle').textContent = 'Naya Jewellery Item Jodein';
             document.getElementById('itemForm').reset();
-            document.getElementById('itemOpeningDateInput').value = selectedDate || DEFAULT_OPENING_DATE;
             const m = document.getElementById('itemModal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -904,9 +889,6 @@
             document.getElementById('itemNameInput').value = item.name;
             document.getElementById('itemMetalInput').value = item.metal;
             document.getElementById('itemUnitInput').value = item.unit;
-            document.getElementById('itemQtyInput').value = item.openingQty;
-            document.getElementById('itemWeightInput').value = item.openingWeight;
-            document.getElementById('itemOpeningDateInput').value = item.openingDate || DEFAULT_OPENING_DATE;
             const m = document.getElementById('itemModal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -923,13 +905,13 @@
         });
 
         document.getElementById('selectedDate').addEventListener('change', (e) => {
-            selectedDate = e.target.value || BASE_DATE;
-            document.getElementById('entryDate').value = selectedDate;
-            renderAll();
+            setActiveDate(e.target.value || getTodayISO());
         });
-        document.getElementById('entryDate').addEventListener('change', () => {
-            syncDateBadges();
-            updateSelectedItemHint();
+        document.getElementById('entryDate').addEventListener('change', (e) => {
+            const nextDate = e.target.value || selectedDate;
+            selectedDate = nextDate;
+            document.getElementById('selectedDate').value = nextDate;
+            renderAll();
         });
         document.getElementById('entryItem').addEventListener('change', updateSelectedItemHint);
 
@@ -942,7 +924,7 @@
             const note = document.getElementById('entryNote').value.trim();
             const errEl = document.getElementById('entryError');
             if (!itemId || qty <= 0 || weight <= 0) {
-                errEl.textContent = 'Sahi quantity aur weight dalein.';
+                errEl.textContent = 'Sahi piece/jodi aur weight dalein.';
                 errEl.classList.remove('hidden');
                 return;
             }
@@ -968,16 +950,13 @@
             const name = document.getElementById('itemNameInput').value.trim();
             const metal = document.getElementById('itemMetalInput').value;
             const unit = document.getElementById('itemUnitInput').value;
-            const openingQty = Number(document.getElementById('itemQtyInput').value) || 0;
-            const openingWeight = Number(document.getElementById('itemWeightInput').value) || 0;
-            const openingDate = document.getElementById('itemOpeningDateInput').value || DEFAULT_OPENING_DATE;
             if (!name) return;
 
             if (editId) {
                 const idx = items.findIndex((i) => i.id === editId);
-                if (idx !== -1) items[idx] = { ...items[idx], name, metal, unit, openingQty, openingWeight, openingDate };
+                if (idx !== -1) items[idx] = { ...items[idx], name, metal, unit, openingQty: 0, openingWeight: 0 };
             } else {
-                items.push({ id: 'item_' + Date.now(), name, metal, unit, openingQty, openingWeight, openingDate });
+                items.push({ id: 'item_' + Date.now(), name, metal, unit, openingQty: 0, openingWeight: 0 });
             }
             saveState(true);
             closeItemModal();
@@ -1052,40 +1031,4 @@
                     if (activeUid && activeUid !== user.uid) {
                         clearLocalStateToDefault();
                     }
-                    activeUid = user.uid;
-                    setAuthenticatedUI(true, 'Cloud: Connected');
-                    try {
-                        const doc = await db.collection('users').doc(user.uid).collection('stock').doc('state').get();
-                        if (doc.exists) {
-                            const d = doc.data() || {};
-                            items = normalizeItems(d.items);
-                            transactions = Array.isArray(d.transactions) ? d.transactions : [];
-                        } else {
-                            clearLocalStateToDefault();
-                        }
-                        saveState(false);
-                    } catch (err) {
-                        console.error('Cloud data fetch error:', err);
-                        showToast('Cloud data load nahi ho paya.', 'error');
-                    }
-                    populateItemDropdown();
-                    renderAll();
-                } else {
-                    activeUid = null;
-                    clearLocalStateToDefault();
-                    populateItemDropdown();
-                    renderAll();
-                    setAuthenticatedUI(false, 'Cloud: Logged Out');
-                }
-            });
-        }
-
-        // Initial Local Load
-        loadState();
-        document.getElementById('selectedDate').value = selectedDate;
-        document.getElementById('entryDate').value = selectedDate;
-        populateItemDropdown();
-        renderAll();
-    </script>
-</body>
-</html>
+                    activeUid = user
