@@ -922,3 +922,24 @@
             const metal = document.getElementById('itemMetalInput').value;
             const unit = document.getElementById('itemUnitInput').value;
             const qty = parseInt(document
+                                 // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAX8Nz0kCwuJq7ctOsNKaGchX8cGv17o-Q",
+  authDomain: "radhey-radhey-jewellers.firebaseapp.com",
+  projectId: "radhey-radhey-jewellers",
+  storageBucket: "radhey-radhey-jewellers.firebasestorage.app",
+  messagingSenderId: "532413610140",
+  appId: "1:532413610140:web:ad73f2eeb2eed4baa15559",
+  measurementId: "G-ZF0N9D8F7B"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
