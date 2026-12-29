@@ -127,18 +127,14 @@
                             </select>
                         </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-3">
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count</label>
-                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Weight (g)</label>
-                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Date</label>
-                            <input type="date" id="itemOpeningDateInput" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs" />
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Weight (g)</label>
+                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
                         </div>
                     </div>
                     <div class="flex gap-3 pt-2">
@@ -232,8 +228,6 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="openAddItemModal()" class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">+ Naya Item</button>
-                    <button type="button" onclick="shareStockOnWhatsApp()" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100">WhatsApp Share</button>
-                    <button type="button" onclick="shareStockAsPDF()" class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">PDF Share / Save</button>
                     <button type="button" onclick="syncCloudNow()" class="rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100">Cloud Backup Now</button>
                     <button type="button" onclick="restoreFromCloudNow()" class="rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100">Cloud Restore</button>
                     <button type="button" onclick="exportBackupJSON()" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100">Backup JSON</button>
@@ -375,15 +369,14 @@
         const STORAGE_KEY_TXNS = 'jewellery_stock_txns_v1';
         const STORAGE_KEY_LAST_BACKUP = 'jewellery_last_backup_at_v1';
         const BASE_DATE = '2026-12-26';
-        const DEFAULT_OPENING_DATE = '2026-12-25';
 
         const DEFAULT_ITEMS = [
-            { id: 'payal', name: 'Payal', metal: 'Silver', unit: 'pcs', openingQty: 25, openingWeight: 900, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'bichhiya', name: 'Bichhiya (Jodi)', metal: 'Silver', unit: 'jodi', openingQty: 50, openingWeight: 450, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'silver_ring', name: 'Silver Ring', metal: 'Silver', unit: 'pcs', openingQty: 40, openingWeight: 550, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'hand_chain', name: 'Hand Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 20, openingWeight: 450, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'neck_chain', name: 'Neck Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 18, openingWeight: 560, openingDate: DEFAULT_OPENING_DATE },
-            { id: 'gold_nose_pin', name: 'Gold Nose Pin', metal: 'Gold', unit: 'pcs', openingQty: 60, openingWeight: 6, openingDate: DEFAULT_OPENING_DATE }
+            { id: 'payal', name: 'Payal', metal: 'Silver', unit: 'pcs', openingQty: 25, openingWeight: 900 },
+            { id: 'bichhiya', name: 'Bichhiya (Jodi)', metal: 'Silver', unit: 'jodi', openingQty: 50, openingWeight: 450 },
+            { id: 'silver_ring', name: 'Silver Ring', metal: 'Silver', unit: 'pcs', openingQty: 40, openingWeight: 550 },
+            { id: 'hand_chain', name: 'Hand Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 20, openingWeight: 450 },
+            { id: 'neck_chain', name: 'Neck Silver Chain', metal: 'Silver', unit: 'pcs', openingQty: 18, openingWeight: 560 },
+            { id: 'gold_nose_pin', name: 'Gold Nose Pin', metal: 'Gold', unit: 'pcs', openingQty: 60, openingWeight: 6 }
         ];
 
         let items = [];
@@ -418,17 +411,8 @@
             }
         }
 
-        function normalizeItems(arr) {
-            return (Array.isArray(arr) ? arr : DEFAULT_ITEMS).map((item) => ({
-                ...item,
-                openingQty: Number(item.openingQty) || 0,
-                openingWeight: Number(item.openingWeight) || 0,
-                openingDate: item.openingDate || DEFAULT_OPENING_DATE
-            }));
-        }
-
         function clearLocalStateToDefault() {
-            items = normalizeItems(DEFAULT_ITEMS);
+            items = DEFAULT_ITEMS.map((i) => ({ ...i }));
             transactions = [];
             localStorage.removeItem(STORAGE_KEY_ITEMS);
             localStorage.removeItem(STORAGE_KEY_TXNS);
@@ -468,10 +452,11 @@
             try {
                 const storedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
                 const storedTxns = localStorage.getItem(STORAGE_KEY_TXNS);
-                items = storedItems ? normalizeItems(JSON.parse(storedItems)) : normalizeItems(DEFAULT_ITEMS);
+                items = storedItems ? JSON.parse(storedItems) : DEFAULT_ITEMS.map((i) => ({ ...i }));
                 transactions = storedTxns ? JSON.parse(storedTxns) : [];
             } catch (e) {
-                clearLocalStateToDefault();
+                items = DEFAULT_ITEMS.map((i) => ({ ...i }));
+                transactions = [];
             }
         }
 
@@ -501,7 +486,7 @@
                 return;
             }
             const data = doc.data() || {};
-            if (Array.isArray(data.items)) items = normalizeItems(data.items);
+            if (Array.isArray(data.items)) items = data.items;
             if (Array.isArray(data.transactions)) transactions = data.transactions;
             saveState(false);
             populateItemDropdown();
@@ -518,124 +503,27 @@
             setAuthenticatedUI(false, 'Cloud: Logged Out');
         }
 
-        // Day-to-day stock snapshot: openingDate se pehle sab 0, uske baad IN (+) / OUT (-) carry-forward
         function getItemSnapshotForDate(item, dateStr) {
-            const startDate = item.openingDate || DEFAULT_OPENING_DATE;
-
-            if (dateStr < startDate) {
-                return {
-                    openingQty: 0,
-                    openingWeight: 0,
-                    inQty: 0,
-                    inWeight: 0,
-                    outQty: 0,
-                    outWeight: 0,
-                    remainingQty: 0,
-                    remainingWeight: 0
-                };
-            }
-
-            let runningQty = Number(item.openingQty) || 0;
-            let runningWeight = Number(item.openingWeight) || 0;
+            let openingQty = Number(item.openingQty) || 0;
+            let openingWeight = Number(item.openingWeight) || 0;
             let inQty = 0, inWeight = 0, outQty = 0, outWeight = 0;
-
             for (const t of transactions) {
                 if (t.itemId !== item.id) continue;
-                if (t.date < startDate) continue;
-
                 const q = Number(t.qty) || 0;
                 const w = Number(t.weight) || 0;
-
                 if (t.date < dateStr) {
-                    if (t.type === 'IN') {
-                        runningQty += q;
-                        runningWeight += w;
-                    } else {
-                        runningQty -= q;
-                        runningWeight -= w;
-                    }
+                    if (t.type === 'IN') { openingQty += q; openingWeight += w; }
+                    else { openingQty -= q; openingWeight -= w; }
                 } else if (t.date === dateStr) {
-                    if (t.type === 'IN') {
-                        inQty += q;
-                        inWeight += w;
-                    } else {
-                        outQty += q;
-                        outWeight += w;
-                    }
+                    if (t.type === 'IN') { inQty += q; inWeight += w; }
+                    else { outQty += q; outWeight += w; }
                 }
             }
-
-            const openingQty = Math.max(0, runningQty);
-            const openingWeight = Math.max(0, runningWeight);
-
             return {
-                openingQty,
-                openingWeight,
-                inQty,
-                inWeight,
-                outQty,
-                outWeight,
-                remainingQty: Math.max(0, openingQty + inQty - outQty),
+                openingQty, openingWeight, inQty, inWeight, outQty, outWeight,
+                remainingQty: openingQty + inQty - outQty,
                 remainingWeight: Math.max(0, openingWeight + inWeight - outWeight)
             };
-        }
-
-        function buildWhatsAppStockSummary() {
-            const ddmmyyyy = formatDisplayDate(selectedDate);
-            let silverW = 0, goldW = 0, outQty = 0, outW = 0;
-            const lines = [];
-
-            items.forEach((item) => {
-                const snap = getItemSnapshotForDate(item, selectedDate);
-                if (item.metal === 'Silver') silverW += snap.remainingWeight;
-                else goldW += snap.remainingWeight;
-                outQty += snap.outQty;
-                outW += snap.outWeight;
-
-                lines.push(`• ${item.name} (${item.metal}): ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g`);
-            });
-
-            return [
-                `*Radhe Radhe Jewellers — Stock Report (${ddmmyyyy})*`,
-                `Silver bacha: ${formatWeight(silverW)} g (${(silverW / 1000).toFixed(3)} kg)`,
-                `Gold bacha: ${formatWeight(goldW)} g`,
-                `Aaj ki Bikri: ${outQty} pcs/jodi (${formatWeight(outW)} g)`,
-                ``,
-                ...lines
-            ].join('\n');
-        }
-
-        function shareStockOnWhatsApp() {
-            const text = buildWhatsAppStockSummary();
-            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        async function shareStockAsPDF() {
-            const summaryText = buildWhatsAppStockSummary();
-            if (navigator.share && typeof File !== 'undefined') {
-                try {
-                    const htmlContent = `
-                        <html><head><meta charset="utf-8"><title>Stock Report</title>
-                        <style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a}pre{white-space:pre-wrap;font-size:14px;line-height:1.5}</style></head>
-                        <body><h2>Radhe Radhe Jewellers — Daily Stock Report</h2><pre>${summaryText.replace(/\*/g, '')}</pre></body></html>
-                    `;
-                    const file = new File([htmlContent], `stock-report-${formatDisplayDate(selectedDate)}.html`, {
-                        type: 'text/html'
-                    });
-                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                        await navigator.share({
-                            title: 'Radhe Radhe Jewellers Stock Report',
-                            text: summaryText,
-                            files: [file]
-                        });
-                        return;
-                    }
-                } catch (_) {}
-            }
-            document.getElementById('printDateLabel').textContent = `Date: ${formatDisplayDate(selectedDate)}`;
-            showToast('PDF ke liye "Save as PDF" chunein, phir WhatsApp par attach karein.');
-            window.print();
         }
 
         function setEntryType(type) {
@@ -704,7 +592,7 @@
             if (!item) { hint.textContent = ''; return; }
             const snap = getItemSnapshotForDate(item, document.getElementById('entryDate').value || selectedDate);
             document.getElementById('entryQtyLabel').textContent = item.unit === 'jodi' ? 'Jodi Count *' : 'Pieces Count *';
-            hint.textContent = `Available: ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g (Open: ${formatDisplayDate(item.openingDate || DEFAULT_OPENING_DATE)})`;
+            hint.textContent = `Available: ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g`;
         }
 
         function checkBackupReminder() {
@@ -847,7 +735,7 @@
                     <td class="px-5 py-3.5 font-bold text-slate-900">${item.name}</td>
                     <td class="px-3 py-3.5">${item.metal}</td>
                     <td class="px-3 py-3.5">${item.unit}</td>
-                    <td class="px-3 py-3.5 text-right tabular-nums">${item.openingQty} ${item.unit} (${formatWeight(item.openingWeight)} g)<div class="text-xs text-slate-500">Open: ${formatDisplayDate(item.openingDate || DEFAULT_OPENING_DATE)}</div></td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">${item.openingQty} ${item.unit} (${formatWeight(item.openingWeight)} g)</td>
                     <td class="px-5 py-3.5 text-right no-print">
                         <button type="button" onclick="openEditItemModal('${item.id}')" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Edit</button>
                         <button type="button" onclick="askDeleteItem('${item.id}')" class="ml-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">Delete</button>
@@ -891,7 +779,6 @@
             document.getElementById('editItemId').value = '';
             document.getElementById('itemModalTitle').textContent = 'Naya Jewellery Item Jodein';
             document.getElementById('itemForm').reset();
-            document.getElementById('itemOpeningDateInput').value = selectedDate || DEFAULT_OPENING_DATE;
             const m = document.getElementById('itemModal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -906,7 +793,6 @@
             document.getElementById('itemUnitInput').value = item.unit;
             document.getElementById('itemQtyInput').value = item.openingQty;
             document.getElementById('itemWeightInput').value = item.openingWeight;
-            document.getElementById('itemOpeningDateInput').value = item.openingDate || DEFAULT_OPENING_DATE;
             const m = document.getElementById('itemModal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -970,14 +856,13 @@
             const unit = document.getElementById('itemUnitInput').value;
             const openingQty = Number(document.getElementById('itemQtyInput').value) || 0;
             const openingWeight = Number(document.getElementById('itemWeightInput').value) || 0;
-            const openingDate = document.getElementById('itemOpeningDateInput').value || DEFAULT_OPENING_DATE;
             if (!name) return;
 
             if (editId) {
                 const idx = items.findIndex((i) => i.id === editId);
-                if (idx !== -1) items[idx] = { ...items[idx], name, metal, unit, openingQty, openingWeight, openingDate };
+                if (idx !== -1) items[idx] = { ...items[idx], name, metal, unit, openingQty, openingWeight };
             } else {
-                items.push({ id: 'item_' + Date.now(), name, metal, unit, openingQty, openingWeight, openingDate });
+                items.push({ id: 'item_' + Date.now(), name, metal, unit, openingQty, openingWeight });
             }
             saveState(true);
             closeItemModal();
@@ -998,7 +883,7 @@
                         showToast('Invalid JSON backup.', 'error');
                         return;
                     }
-                    items = normalizeItems(data.items);
+                    items = data.items;
                     transactions = data.transactions;
                     saveState(true);
                     populateItemDropdown();
@@ -1058,7 +943,7 @@
                         const doc = await db.collection('users').doc(user.uid).collection('stock').doc('state').get();
                         if (doc.exists) {
                             const d = doc.data() || {};
-                            items = normalizeItems(d.items);
+                            items = Array.isArray(d.items) ? d.items : DEFAULT_ITEMS.map((i) => ({ ...i }));
                             transactions = Array.isArray(d.transactions) ? d.transactions : [];
                         } else {
                             clearLocalStateToDefault();
