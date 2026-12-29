@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Radhe Radhe Jewellers | Jewellery Daily Stock Manager</title>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +20,7 @@
                     fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
                 }
             }
-        }
+        };
     </script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #faf7f0; color: #1e293b; }
@@ -33,7 +35,6 @@
 </head>
 <body class="min-h-screen antialiased">
 
-    <!-- Hidden File Input for Restore -->
     <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
 
     <!-- Toast Notification -->
@@ -44,118 +45,109 @@
         </div>
     </div>
 
-    <!-- FRONT OTP LOGIN GATE (Blocks app until OTP login succeeds) -->
+    <!-- LOGIN GATE -->
     <section id="authGate" class="flex min-h-screen items-center justify-center px-4 py-8">
-  <div class="w-full max-w-md rounded-3xl border border-amber-200 bg-white p-7 shadow-xl">
-    <div class="flex items-center gap-3 mb-5">
-      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L9 9l3-6 3 6-3 12z" />
-        </svg>
-      </div>
-      <div>
-        <h1 class="text-xl font-extrabold text-slate-900">Radhe Radhe Jewellers</h1>
-        <p class="text-xs font-medium text-amber-700">Apne account se login karein taaki data alag save rahe</p>
-      </div>
-    </div>
-
-    <div class="flex gap-2 mb-4">
-      <button id="tabEmail" type="button" class="flex-1 rounded-xl bg-amber-600 py-2 text-xs font-bold text-white">Email / Password</button>
-      <button id="tabPhone" type="button" class="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold text-slate-700">Mobile OTP</button>
-    </div>
-
-    <!-- Email / Password Panel -->
-    <div id="panelEmail" class="space-y-3">
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Email ID</label>
-        <input id="emailInput" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-        <input id="passInput" type="password" placeholder="Minimum 6 characters" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none" />
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button id="emailSignInBtn" type="button" class="flex-1 rounded-xl bg-amber-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-amber-700 transition">Login</button>
-        <button id="emailSignUpBtn" type="button" class="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-xs font-extrabold text-white hover:bg-slate-800 transition">New Account</button>
-      </div>
-    </div>
-
-    <!-- Mobile OTP Panel -->
-    <div id="panelPhone" class="space-y-4 hidden">
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (with +91)</label>
-        <div class="flex gap-2">
-          <input id="phoneInput" type="tel" placeholder="+918435752025" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none" />
-          <button id="sendOtpBtn" type="button" class="shrink-0 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-amber-700 transition">Send OTP</button>
-        </div>
-      </div>
-
-      <div id="recaptcha-container" class="flex justify-center"></div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">6-Digit OTP</label>
-        <div class="flex gap-2">
-          <input id="otpInput" type="text" maxlength="6" placeholder="123456" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest text-slate-900 focus:border-amber-500 focus:outline-none" />
-          <button id="verifyOtpBtn" type="button" class="shrink-0 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 transition">Verify &amp; Enter</button>
-        </div>
-      </div>
-    </div>
-
-    <p id="authMsg" class="mt-3 min-h-[1.25rem] text-xs font-semibold text-amber-800"></p>
-  </div>
-</section>
-    <!-- PROTECTED APP SHELL (Hidden until OTP login succeeds) -->
-    <div id="appShell" class="hidden">
-
-        <!-- Custom Confirm Modal -->
-        <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
-            <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
-                        </svg>
-                    </div>
-                    <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Entry Hatayein?</h3>
+        <div class="w-full max-w-md rounded-3xl border border-amber-200 bg-white p-7 shadow-xl">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L9 9l3-6 3 6-3 12z" />
+                    </svg>
                 </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-slate-900">Radhe Radhe Jewellers</h1>
+                    <p class="text-xs font-medium text-amber-700">Apne account se login karein taaki data alag save rahe</p>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+                <button id="tabEmail" type="button" class="flex-1 rounded-xl bg-amber-600 py-2 text-xs font-bold text-white">Email / Password</button>
+                <button id="tabPhone" type="button" class="flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold text-slate-700">Mobile OTP</button>
+            </div>
+
+            <!-- Email / Password Panel -->
+            <div id="panelEmail" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email ID</label>
+                    <input id="emailInput" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input id="passInput" type="password" placeholder="Minimum 6 characters" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none" />
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button id="emailSignInBtn" type="button" class="flex-1 rounded-xl bg-amber-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-amber-700 transition">Login</button>
+                    <button id="emailSignUpBtn" type="button" class="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-xs font-extrabold text-white hover:bg-slate-800 transition">New Account</button>
+                </div>
+            </div>
+
+            <!-- Mobile OTP Panel -->
+            <div id="panelPhone" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (with +91)</label>
+                    <div class="flex gap-2">
+                        <input id="phoneInput" type="tel" placeholder="+918435752025" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none" />
+                        <button id="sendOtpBtn" type="button" class="shrink-0 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-amber-700 transition">Send OTP</button>
+                    </div>
+                </div>
+
+                <div id="recaptcha-container" class="flex justify-center"></div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">6-Digit OTP</label>
+                    <div class="flex gap-2">
+                        <input id="otpInput" type="text" maxlength="6" placeholder="123456" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest text-slate-900 focus:border-amber-500 focus:outline-none" />
+                        <button id="verifyOtpBtn" type="button" class="shrink-0 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 transition">Verify &amp; Enter</button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="authMsg" class="mt-3 min-h-[1.25rem] text-xs font-semibold text-amber-800"></p>
+        </div>
+    </section>
+
+    <!-- PROTECTED APP SHELL -->
+    <div id="appShell" class="hidden">
+        <!-- Confirm Modal -->
+        <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print">
+            <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
+                <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Entry Hatayein?</h3>
                 <p id="confirmText" class="text-sm text-slate-600 mb-6">Kya aap sach mein yeh entry delete karna chahte hain?</p>
                 <div class="flex gap-3 justify-end">
-                    <button onclick="closeConfirmModal()" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</button>
-                    <button id="confirmDeleteBtn" class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700 transition">Haan, Confirm Karein</button>
+                    <button type="button" onclick="closeConfirmModal()" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                    <button type="button" id="confirmDeleteBtn" class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Haan, Confirm Karein</button>
                 </div>
             </div>
         </div>
 
         <!-- Add / Edit Item Modal -->
-        <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs no-print">
+        <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 no-print">
             <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200">
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h3 id="itemModalTitle" class="text-lg font-bold text-slate-900">Naya Jewellery Item Jodein</h3>
-                        <p id="itemModalSubtitle" class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add karein</p>
+                        <p class="text-xs text-slate-500">Radhe Radhe Jewellers ki list mein item add/edit karein</p>
                     </div>
-                    <button onclick="closeItemModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
+                    <button type="button" onclick="closeItemModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">✕</button>
                 </div>
                 <form id="itemForm" class="space-y-4">
                     <input type="hidden" id="editItemId" value="" />
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Item ka Naam *</label>
-                        <input type="text" id="itemNameInput" required placeholder="e.g., Gold Jhumka, Silver Kada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                        <input type="text" id="itemNameInput" required placeholder="e.g., Gold Jhumka, Silver Kada" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Metal *</label>
-                            <select id="itemMetalInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            <select id="itemMetalInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
                                 <option value="Silver">Silver (Chandi)</option>
                                 <option value="Gold">Gold (Sona)</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
-                            <select id="itemUnitInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            <select id="itemUnitInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
                                 <option value="pcs">pcs (Piece)</option>
                                 <option value="jodi">jodi (Pair)</option>
                             </select>
@@ -163,17 +155,17 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count (26122026)</label>
-                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Count</label>
+                            <input type="number" id="itemQtyInput" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Weight (g)</label>
-                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                            <input type="number" id="itemWeightInput" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
                         </div>
                     </div>
                     <div class="flex gap-3 pt-2">
                         <button type="button" onclick="closeItemModal()" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                        <button type="submit" id="itemSubmitBtn" class="flex-1 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 shadow-sm">Item Add Karein</button>
+                        <button type="submit" id="itemSubmitBtn" class="flex-1 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700">Save Item</button>
                     </div>
                 </form>
             </div>
@@ -182,36 +174,23 @@
         <!-- Top Header -->
         <header class="sticky top-0 z-30 border-b border-amber-200/70 bg-white/95 backdrop-blur-md no-print">
             <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md shadow-amber-200">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl leading-tight">Radhe Radhe Jewellers</h1>
-                        <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Phone OTP + Firestore Cloud Backup</p>
-                    </div>
+                <div>
+                    <h1 class="text-lg font-extrabold text-slate-900 sm:text-xl">Radhe Radhe Jewellers</h1>
+                    <p class="text-xs font-medium text-amber-700">Roz ka Hisab &bull; Auth + Firestore Cloud Backup</p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                    <span id="cloudSyncBadge" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">Cloud: Connected</span>
-                    <div class="flex items-center rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-1.5 shadow-xs">
-                        <button onclick="shiftDate(-1)" title="Pichhla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="cloudSyncBadge" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">Cloud: Ready</span>
+                    <div class="flex items-center rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-1.5">
+                        <button type="button" onclick="shiftDate(-1)" class="rounded-lg px-2 py-1 font-bold text-amber-800 hover:bg-amber-200/60">‹</button>
                         <div class="flex items-center gap-2 px-2">
-                            <svg class="h-4 w-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <input type="date" id="selectedDate" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none cursor-pointer" />
+                            <input type="date" id="selectedDate" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none" />
                             <span id="selectedDateDDMMYYYY" class="rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-amber-900 border border-amber-200 tabular-nums">26122026</span>
                         </div>
-                        <button onclick="shiftDate(1)" title="Agla Din" class="rounded-lg p-1 text-amber-800 hover:bg-amber-200/60 transition">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                        <button type="button" onclick="shiftDate(1)" class="rounded-lg px-2 py-1 font-bold text-amber-800 hover:bg-amber-200/60">›</button>
                     </div>
-                    <button onclick="goToBaseDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs transition tabular-nums">26122026</button>
-                    <button id="logoutBtn" onclick="logoutCloud()" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">Logout</button>
+                    <button type="button" onclick="goToBaseDate()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 tabular-nums">26122026</button>
+                    <button type="button" id="logoutBtn" onclick="logoutCloud()" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100">Logout</button>
                 </div>
             </div>
         </header>
@@ -222,70 +201,42 @@
             <p id="printDateLabel" class="text-sm text-slate-600 mt-1"></p>
         </div>
 
-        <!-- Main Container -->
         <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 space-y-6">
-
-            <!-- 7-Day Backup Reminder Banner -->
-            <div id="backupReminderBanner" class="hidden no-print items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-xs">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <svg class="h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
-                    </svg>
-                    <p id="backupReminderText" class="text-xs sm:text-sm font-medium truncate sm:whitespace-normal"></p>
-                </div>
+            <!-- Backup Banner -->
+            <div id="backupReminderBanner" class="hidden no-print items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                <p id="backupReminderText" class="text-xs sm:text-sm font-medium"></p>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="exportBackupJSON()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition">Backup Now</button>
-                    <button onclick="dismissBackupBanner()" title="Dismiss" class="rounded-lg p-1 text-amber-700 hover:bg-amber-200/60 transition">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
+                    <button type="button" onclick="exportBackupJSON()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700">Backup Now</button>
+                    <button type="button" onclick="dismissBackupBanner()" class="rounded-lg px-2 py-1 text-xs font-bold text-amber-700 hover:bg-amber-200/60">✕</button>
                 </div>
             </div>
 
             <!-- Summary Cards -->
             <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Bacha Hua Items</span>
-                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                        </span>
-                    </div>
-                    <div id="sumTotalItems" class="text-2xl font-extrabold text-slate-900 tabular-nums sm:text-3xl">0</div>
+                <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-4">
+                    <span class="text-xs font-semibold uppercase text-slate-500">Bacha Hua Items</span>
+                    <div id="sumTotalItems" class="mt-2 text-2xl font-extrabold text-slate-900 tabular-nums sm:text-3xl">0</div>
                     <p class="mt-1 text-xs text-slate-500">Total pcs / jodi stock</p>
                 </div>
-
-                <div class="card-shadow rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Silver (Chandi)</span>
-                        <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">Ag</span>
-                    </div>
-                    <div class="flex items-baseline gap-1">
+                <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-4">
+                    <span class="text-xs font-semibold uppercase text-slate-500">Silver (Chandi)</span>
+                    <div class="mt-2 flex items-baseline gap-1">
                         <span id="sumSilverWeight" class="text-2xl font-extrabold text-slate-800 tabular-nums sm:text-3xl">0</span>
                         <span class="text-sm font-semibold text-slate-500">g</span>
                     </div>
                     <p id="sumSilverKg" class="mt-1 text-xs text-slate-500 tabular-nums">0.000 kg bacha hai</p>
                 </div>
-
-                <div class="card-shadow rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Gold (Sona)</span>
-                        <span class="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">Au</span>
-                    </div>
-                    <div class="flex items-baseline gap-1">
+                <div class="card-shadow rounded-2xl border border-amber-200 bg-amber-50/50 p-4">
+                    <span class="text-xs font-semibold uppercase text-amber-800">Gold (Sona)</span>
+                    <div class="mt-2 flex items-baseline gap-1">
                         <span id="sumGoldWeight" class="text-2xl font-extrabold text-amber-900 tabular-nums sm:text-3xl">0</span>
                         <span class="text-sm font-semibold text-amber-700">g</span>
                     </div>
-                    <p id="sumGoldItems" class="mt-1 text-xs text-amber-700/90 tabular-nums">0 pcs bacha hai</p>
+                    <p id="sumGoldItems" class="mt-1 text-xs text-amber-700 tabular-nums">0 pcs bacha hai</p>
                 </div>
-
-                <div class="card-shadow rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/70 to-white p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-rose-700">Aaj ki Bikri</span>
-                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
-                        </span>
-                    </div>
-                    <div class="flex items-baseline gap-1">
+                <div class="card-shadow rounded-2xl border border-rose-200 bg-rose-50/50 p-4">
+                    <span class="text-xs font-semibold uppercase text-rose-700">Aaj ki Bikri</span>
+                    <div class="mt-2 flex items-baseline gap-1">
                         <span id="sumTodayOutQty" class="text-2xl font-extrabold text-rose-700 tabular-nums sm:text-3xl">0</span>
                         <span class="text-xs font-semibold text-rose-600">pcs/jodi</span>
                     </div>
@@ -293,85 +244,78 @@
                 </div>
             </section>
 
-            <!-- Navigation Tabs & Action Buttons -->
+            <!-- Navigation Tabs & Actions -->
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
                 <div class="flex flex-wrap rounded-xl bg-slate-200/70 p-1 gap-1">
-                    <button id="tabDashboard" onclick="switchTab('dashboard')" class="rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-xs transition">Stock &amp; Entry</button>
-                    <button id="tabHistory" onclick="switchTab('history')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Day-by-Day History</button>
-                    <button id="tabItems" onclick="switchTab('items')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Manage Items</button>
+                    <button type="button" id="tabDashboard" onclick="switchTab('dashboard')" class="rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900">Stock &amp; Entry</button>
+                    <button type="button" id="tabHistory" onclick="switchTab('history')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900">Day-by-Day History</button>
+                    <button type="button" id="tabItems" onclick="switchTab('items')" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900">Manage Items</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">+ Naya Item</button>
-                    <button onclick="syncCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 transition">Cloud Backup Now</button>
-                    <button onclick="restoreFromCloudNow()" class="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100 transition">Cloud Restore</button>
-                    <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 transition">Backup JSON</button>
-                    <button onclick="triggerRestoreJSON()" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition">Restore JSON</button>
-                    <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 rounded-xl border border-green-300 bg-green-50 px-3.5 py-2 text-xs font-bold text-green-800 hover:bg-green-100 transition">WhatsApp Summary</button>
-                    <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">CSV Report</button>
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">Print</button>
+                    <button type="button" onclick="openAddItemModal()" class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">+ Naya Item</button>
+                    <button type="button" onclick="syncCloudNow()" class="rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100">Cloud Backup Now</button>
+                    <button type="button" onclick="restoreFromCloudNow()" class="rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100">Cloud Restore</button>
+                    <button type="button" onclick="exportBackupJSON()" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100">Backup JSON</button>
+                    <button type="button" onclick="triggerRestoreJSON()" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100">Restore JSON</button>
+                    <button type="button" onclick="window.print()" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Print</button>
                 </div>
             </div>
 
-            <!-- TAB 1: STOCK & QUICK ENTRY -->
+            <!-- TAB 1: DASHBOARD -->
             <div id="viewDashboard" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div class="lg:col-span-4 no-print">
-                    <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-                        <div class="mb-4">
-                            <h2 class="text-base font-extrabold text-slate-900">Quick Entry Form</h2>
-                            <p class="text-xs text-slate-500">Bikri (Sale Out) ya Naya Maal (Stock In) darj karein</p>
-                        </div>
+                    <div class="card-shadow rounded-2xl border border-slate-200 bg-white p-5">
+                        <h2 class="text-base font-extrabold text-slate-900 mb-1">Quick Entry Form</h2>
+                        <p class="text-xs text-slate-500 mb-4">Bikri (Sale Out) ya Naya Maal (Stock In) darj karein</p>
+
                         <div class="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-                            <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white shadow-sm transition">Sale Out (Bikri)</button>
-                            <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Stock In (Naya)</button>
+                            <button type="button" id="btnTypeOut" onclick="setEntryType('OUT')" class="rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white">Sale Out (Bikri)</button>
+                            <button type="button" id="btnTypeIn" onclick="setEntryType('IN')" class="rounded-lg py-2.5 text-sm font-semibold text-slate-600">Stock In (Naya)</button>
                         </div>
+
                         <form id="entryForm" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Jewellery Item Chunein *</label>
-                                <select id="entryItem" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"></select>
+                                <select id="entryItem" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900"></select>
                                 <p id="selectedItemHint" class="mt-1.5 text-[11px] font-medium text-slate-500"></p>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Tareekh (DDMMYYYY) *</label>
                                 <div class="flex items-center gap-2">
-                                    <input type="date" id="entryDate" required class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                    <input type="date" id="entryDate" required class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900" />
                                     <span id="entryDateDDMMYYYY" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-extrabold text-slate-800 tabular-nums">26122026</span>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label id="entryQtyLabel" class="block text-xs font-semibold text-slate-700 mb-1">Pieces / Jodi *</label>
-                                    <input type="number" id="entryQty" min="1" step="1" required placeholder="e.g. 2" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                    <input type="number" id="entryQty" min="1" step="1" required placeholder="e.g. 2" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums" />
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Wajan (Grams) *</label>
-                                    <input type="number" id="entryWeight" min="0.01" step="0.01" required placeholder="e.g. 36.5" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                    <input type="number" id="entryWeight" min="0.01" step="0.01" required placeholder="e.g. 36.5" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base font-bold text-slate-900 tabular-nums" />
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Note (Customer / Bill No.)</label>
-                                <input type="text" id="entryNote" placeholder="Optional: e.g. Ramesh ji, Bill #12" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+                                <input type="text" id="entryNote" placeholder="Optional" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900" />
                             </div>
                             <div id="entryError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"></div>
-                            <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-rose-700 active:scale-[0.99] transition">Sale Out Save Karein (Stock Ghatayein)</button>
+                            <button type="submit" id="entrySubmitBtn" class="w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-rose-700">Sale Out Save Karein</button>
                         </form>
                     </div>
                 </div>
 
                 <div class="lg:col-span-8 space-y-6">
-                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                        <div class="flex flex-col gap-1 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock (Current Snapshot)</h2>
-                                <p id="tableDateSubtitle" class="text-xs text-slate-500"></p>
-                            </div>
-                            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-800">
-                                <span class="h-2 w-2 rounded-full bg-amber-500"></span>Low Stock Highlighted
-                            </span>
+                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                        <div class="border-b border-slate-100 px-5 py-4">
+                            <h2 class="text-base font-extrabold text-slate-900">Bacha Hua Stock</h2>
+                            <p id="tableDateSubtitle" class="text-xs text-slate-500"></p>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full min-w-[640px] text-left text-sm">
-                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                <thead class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
                                     <tr>
                                         <th class="px-5 py-3">Item</th>
                                         <th class="px-3 py-3 text-right">Opening</th>
@@ -385,10 +329,10 @@
                         </div>
                     </div>
 
-                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white">
                         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                             <div>
-                                <h2 class="text-base font-extrabold text-slate-900">Aaj ki Entries (Daily Log)</h2>
+                                <h2 class="text-base font-extrabold text-slate-900">Aaj ki Entries</h2>
                                 <p id="todayLogSubtitle" class="text-xs text-slate-500"></p>
                             </div>
                             <span id="todayLogCount" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">0 entries</span>
@@ -400,32 +344,26 @@
 
             <!-- TAB 2: HISTORY -->
             <div id="viewHistory" class="hidden space-y-4">
-                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-slate-900">Day-by-Day Record (Sabhi Tareekhon ka Hisab)</h2>
-                        <p class="text-xs text-slate-500">Saari bikri aur naya maal tareekh (DDMMYYYY) ke hisab se</p>
-                    </div>
-                    <button onclick="switchTab('dashboard')" class="w-fit rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 no-print">&larr; Wapas Entry Page Par</button>
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-slate-900">Day-by-Day Record</h2>
+                    <button type="button" onclick="switchTab('dashboard')" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700">← Wapas Entry Page Par</button>
                 </div>
                 <div id="historyContainer" class="space-y-4"></div>
             </div>
 
             <!-- TAB 3: MANAGE ITEMS -->
             <div id="viewItems" class="hidden space-y-4">
-                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-slate-900">Jewellery Items List (Add / Edit / Delete)</h2>
-                        <p class="text-xs text-slate-500">Item ka naam, metal, unit ya opening stock (26122026) badlein ya naya item jodein</p>
-                    </div>
-                    <div class="flex items-center gap-2 no-print">
-                        <button onclick="openAddItemModal()" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 transition">+ Naya Item Jodein</button>
-                        <button onclick="switchTab('dashboard')" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">&larr; Wapas Stock</button>
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-slate-900">Jewellery Items List</h2>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="openAddItemModal()" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700">+ Naya Item</button>
+                        <button type="button" onclick="switchTab('dashboard')" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700">← Wapas Stock</button>
                     </div>
                 </div>
-                <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[640px] text-left text-sm">
-                            <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                            <thead class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
                                 <tr>
                                     <th class="px-5 py-3">Item Name</th>
                                     <th class="px-3 py-3">Metal</th>
@@ -440,17 +378,22 @@
                 </div>
             </div>
         </main>
-
-        <footer class="mx-auto max-w-7xl px-4 pb-8 pt-2 text-center text-xs text-slate-400 no-print">
-            Radhe Radhe Jewellers &bull; Front Phone OTP Gate &bull; Firestore Cloud Backup
-        </footer>
     </div>
 
     <script>
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAX8Nz0kCwuJq7ctOsNKaGchX8cGv17o-Q",
+            authDomain: "radhey-radhey-jewellers.firebaseapp.com",
+            projectId: "radhey-radhey-jewellers",
+            storageBucket: "radhey-radhey-jewellers.firebasestorage.app",
+            messagingSenderId: "532413610140",
+            appId: "1:532413610140:web:ad73f2eeb2eed4baa15559",
+            measurementId: "G-ZF0N9D8F7B"
+        };
+
         const STORAGE_KEY_ITEMS = 'jewellery_stock_items_v1';
         const STORAGE_KEY_TXNS = 'jewellery_stock_txns_v1';
         const STORAGE_KEY_LAST_BACKUP = 'jewellery_last_backup_at_v1';
-        const BACKUP_REMINDER_DAYS = 7;
         const BASE_DATE = '2026-12-26';
 
         const DEFAULT_ITEMS = [
@@ -467,17 +410,40 @@
         let selectedDate = BASE_DATE;
         let entryType = 'OUT';
         let pendingConfirmAction = null;
-        let cloudHooks = { save: async () => {}, restore: async () => false, logout: async () => {} };
+        let confirmationResultRef = null;
+        let auth = null;
+        let db = null;
+
+        function setAuthMsg(msg, isError = false) {
+            const el = document.getElementById('authMsg');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.className = isError
+                ? 'mt-3 min-h-[1.25rem] text-xs font-semibold text-rose-700'
+                : 'mt-3 min-h-[1.25rem] text-xs font-semibold text-amber-800';
+        }
+
+        function setAuthTab(mode) {
+            const isEmail = mode === 'email';
+            document.getElementById('panelEmail').classList.toggle('hidden', !isEmail);
+            document.getElementById('panelPhone').classList.toggle('hidden', isEmail);
+            document.getElementById('tabEmail').className = isEmail
+                ? 'flex-1 rounded-xl bg-amber-600 py-2 text-xs font-bold text-white'
+                : 'flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold text-slate-700';
+            document.getElementById('tabPhone').className = !isEmail
+                ? 'flex-1 rounded-xl bg-amber-600 py-2 text-xs font-bold text-white'
+                : 'flex-1 rounded-xl bg-slate-100 py-2 text-xs font-bold text-slate-700';
+            setAuthMsg('');
+        }
 
         function setAuthenticatedUI(isAuthed, label = 'Cloud: Connected') {
-            const gate = document.getElementById('otpLoginGate');
+            const gate = document.getElementById('authGate');
             const shell = document.getElementById('appShell');
             const badge = document.getElementById('cloudSyncBadge');
             if (isAuthed) {
                 gate.classList.add('hidden');
                 shell.classList.remove('hidden');
                 badge.textContent = label;
-                badge.className = 'rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800';
             } else {
                 shell.classList.add('hidden');
                 gate.classList.remove('hidden');
@@ -495,10 +461,23 @@
             return `${d}${m}${y}`;
         }
 
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const inner = document.getElementById('toastInner');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = type === 'success' ? '✓' : '✕';
+            inner.className = type === 'success'
+                ? 'flex items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl'
+                : 'flex items-center gap-3 rounded-xl bg-rose-700 px-4 py-3 text-sm font-medium text-white shadow-xl';
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
         function saveState(syncCloud = true) {
             localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
             localStorage.setItem(STORAGE_KEY_TXNS, JSON.stringify(transactions));
-            if (syncCloud) cloudHooks.save().catch(() => {});
+            if (syncCloud) syncCloudNow(true).catch(() => {});
         }
 
         function loadState() {
@@ -513,110 +492,44 @@
             }
         }
 
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const inner = document.getElementById('toastInner');
-            const icon = document.getElementById('toastIcon');
-            document.getElementById('toastMessage').textContent = message;
-            if (type === 'success') {
-                inner.className = 'flex items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl';
-                icon.innerHTML = `<svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-            } else {
-                inner.className = 'flex items-center gap-2.5 rounded-xl bg-rose-700 px-4 py-3 text-sm font-semibold text-white shadow-xl';
-                icon.innerHTML = `<svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
-            }
-            toast.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
-        }
-
-        function checkBackupReminder() {
-            const banner = document.getElementById('backupReminderBanner');
-            const text = document.getElementById('backupReminderText');
-            if (!banner || !text) return;
-            const lastBackupStr = localStorage.getItem(STORAGE_KEY_LAST_BACKUP);
-            const sevenDaysMs = BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000;
-            if (!lastBackupStr) {
-                if (transactions.length > 0) {
-                    text.textContent = 'Aapne abhi tak JSON backup download nahi kiya hai. Data safe rakhne ke liye backup le lein.';
-                    banner.classList.remove('hidden'); banner.classList.add('flex');
-                } else {
-                    banner.classList.add('hidden'); banner.classList.remove('flex');
-                }
+        async function syncCloudNow(silent = false) {
+            if (!auth || !db || !auth.currentUser) {
+                if (!silent) showToast('Pehle login karein.', 'error');
                 return;
             }
-            const elapsedMs = Date.now() - Number(lastBackupStr);
-            if (elapsedMs >= sevenDaysMs) {
-                const daysAgo = Math.floor(elapsedMs / (24 * 60 * 60 * 1000));
-                text.textContent = `Aakhri backup ${daysAgo} din pehle liya tha. Naya JSON backup save kar lein.`;
-                banner.classList.remove('hidden'); banner.classList.add('flex');
-            } else {
-                banner.classList.add('hidden'); banner.classList.remove('flex');
-            }
+            const uid = auth.currentUser.uid;
+            await db.collection('users').doc(uid).collection('stock').doc('state').set({
+                items,
+                transactions,
+                updatedAt: new Date().toISOString()
+            });
+            if (!silent) showToast('Cloud backup save ho gaya!');
         }
 
-        function dismissBackupBanner() {
-            const banner = document.getElementById('backupReminderBanner');
-            if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
-        }
-
-        function exportBackupJSON() {
-            const payload = { shop: 'Radhe Radhe Jewellers', version: 1, exportedAt: new Date().toISOString(), items, transactions };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `radhe-radhe-jewellers-backup-${formatDisplayDate(selectedDate)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            localStorage.setItem(STORAGE_KEY_LAST_BACKUP, String(Date.now()));
-            checkBackupReminder();
-            showToast('Backup JSON download ho gaya!');
-        }
-
-        function triggerRestoreJSON() {
-            const input = document.getElementById('restoreFileInput');
-            input.value = '';
-            input.click();
-        }
-
-        document.getElementById('restoreFileInput').addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(String(reader.result || ''));
-                    if (!Array.isArray(data.items) || !Array.isArray(data.transactions)) {
-                        showToast('Invalid backup file! Items aur transactions missing hain.', 'error');
-                        return;
-                    }
-                    openConfirmModal(
-                        'Backup Restore Karein?',
-                        `"${file.name}" se ${data.items.length} items aur ${data.transactions.length} entries restore hongi. Maujooda data replace ho jayega.`,
-                        () => {
-                            items = data.items;
-                            transactions = data.transactions;
-                            saveState(true);
-                            localStorage.setItem(STORAGE_KEY_LAST_BACKUP, String(Date.now()));
-                            populateItemDropdown();
-                            renderAll();
-                            showToast('Backup successfully restore ho gaya!');
-                        }
-                    );
-                } catch (err) {
-                    showToast('JSON file read nahi ho saki.', 'error');
-                }
-            };
-            reader.readAsText(file);
-        });
-
-        async function syncCloudNow() { await cloudHooks.save(); }
         async function restoreFromCloudNow() {
-            const ok = await cloudHooks.restore();
-            if (ok) { populateItemDropdown(); renderAll(); }
+            if (!auth || !db || !auth.currentUser) {
+                showToast('Pehle login karein.', 'error');
+                return;
+            }
+            const uid = auth.currentUser.uid;
+            const doc = await db.collection('users').doc(uid).collection('stock').doc('state').get();
+            if (!doc.exists) {
+                showToast('Cloud par koi backup nahi mila.', 'error');
+                return;
+            }
+            const data = doc.data() || {};
+            if (Array.isArray(data.items)) items = data.items;
+            if (Array.isArray(data.transactions)) transactions = data.transactions;
+            saveState(false);
+            populateItemDropdown();
+            renderAll();
+            showToast('Cloud se data restore ho gaya!');
         }
-        async function logoutCloud() { await cloudHooks.logout(); }
+
+        async function logoutCloud() {
+            if (auth && auth.currentUser) await auth.signOut();
+            setAuthenticatedUI(false, 'Cloud: Logged Out');
+        }
 
         function getItemSnapshotForDate(item, dateStr) {
             let openingQty = Number(item.openingQty) || 0;
@@ -643,29 +556,29 @@
 
         function setEntryType(type) {
             entryType = type;
-            const btnOut = document.getElementById('btnTypeOut');
-            const btnIn = document.getElementById('btnTypeIn');
-            const submitBtn = document.getElementById('entrySubmitBtn');
-            document.getElementById('entryError').classList.add('hidden');
-            if (type === 'OUT') {
-                btnOut.className = 'flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white shadow-sm transition';
-                btnIn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
-                submitBtn.className = 'w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-rose-700 active:scale-[0.99] transition';
-                submitBtn.textContent = 'Sale Out Save Karein (Stock Ghatayein)';
-            } else {
-                btnIn.className = 'flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 py-2.5 text-sm font-bold text-white shadow-sm transition';
-                btnOut.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
-                submitBtn.className = 'w-full rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-700 active:scale-[0.99] transition';
-                submitBtn.textContent = 'Stock In Save Karein (Stock Badhayein)';
-            }
+            const isOut = type === 'OUT';
+            document.getElementById('btnTypeOut').className = isOut
+                ? 'rounded-lg bg-rose-600 py-2.5 text-sm font-bold text-white'
+                : 'rounded-lg py-2.5 text-sm font-semibold text-slate-600';
+            document.getElementById('btnTypeIn').className = !isOut
+                ? 'rounded-lg bg-emerald-600 py-2.5 text-sm font-bold text-white'
+                : 'rounded-lg py-2.5 text-sm font-semibold text-slate-600';
+            const btn = document.getElementById('entrySubmitBtn');
+            btn.className = isOut
+                ? 'w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-rose-700'
+                : 'w-full rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700';
+            btn.textContent = isOut ? 'Sale Out Save Karein' : 'Stock In Save Karein';
         }
 
         function switchTab(tab) {
-            const views = { dashboard: document.getElementById('viewDashboard'), history: document.getElementById('viewHistory'), items: document.getElementById('viewItems') };
-            const tabs = { dashboard: document.getElementById('tabDashboard'), history: document.getElementById('tabHistory'), items: document.getElementById('tabItems') };
-            Object.keys(views).forEach(k => {
-                if (k === tab) { views[k].classList.remove('hidden'); tabs[k].className = 'rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-xs transition'; }
-                else { views[k].classList.add('hidden'); tabs[k].className = 'rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition'; }
+            ['dashboard', 'history', 'items'].forEach((name) => {
+                const view = document.getElementById('view' + name[0].toUpperCase() + name.slice(1));
+                const btn = document.getElementById('tab' + name[0].toUpperCase() + name.slice(1));
+                const active = name === tab;
+                view.classList.toggle('hidden', !active);
+                btn.className = active
+                    ? 'rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900'
+                    : 'rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900';
             });
             if (tab === 'history') renderHistory();
             if (tab === 'items') renderManageItems();
@@ -683,32 +596,72 @@
             selectedDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             document.getElementById('selectedDate').value = selectedDate;
             document.getElementById('entryDate').value = selectedDate;
-            syncDateBadges(); renderAll();
+            renderAll();
         }
 
         function goToBaseDate() {
             selectedDate = BASE_DATE;
             document.getElementById('selectedDate').value = selectedDate;
             document.getElementById('entryDate').value = selectedDate;
-            syncDateBadges(); renderAll();
+            renderAll();
         }
 
         function populateItemDropdown() {
             const select = document.getElementById('entryItem');
-            const currentVal = select.value;
-            select.innerHTML = items.map(item => `<option value="${item.id}">${item.name} (${item.metal})</option>`).join('');
-            if (currentVal && items.some(i => i.id === currentVal)) select.value = currentVal;
+            const prev = select.value;
+            select.innerHTML = items.map((i) => `<option value="${i.id}">${i.name} (${i.metal})</option>`).join('');
+            if (prev && items.some((i) => i.id === prev)) select.value = prev;
             updateSelectedItemHint();
         }
 
         function updateSelectedItemHint() {
-            const item = items.find(i => i.id === document.getElementById('entryItem').value);
+            const item = items.find((i) => i.id === document.getElementById('entryItem').value);
             const hint = document.getElementById('selectedItemHint');
-            const qtyLabel = document.getElementById('entryQtyLabel');
             if (!item) { hint.textContent = ''; return; }
             const snap = getItemSnapshotForDate(item, document.getElementById('entryDate').value || selectedDate);
-            qtyLabel.textContent = item.unit === 'jodi' ? 'Jodi Count *' : 'Pieces Count *';
+            document.getElementById('entryQtyLabel').textContent = item.unit === 'jodi' ? 'Jodi Count *' : 'Pieces Count *';
             hint.textContent = `Available: ${snap.remainingQty} ${item.unit} | ${formatWeight(snap.remainingWeight)} g`;
+        }
+
+        function checkBackupReminder() {
+            const banner = document.getElementById('backupReminderBanner');
+            const text = document.getElementById('backupReminderText');
+            const last = Number(localStorage.getItem(STORAGE_KEY_LAST_BACKUP) || 0);
+            const days7 = 7 * 24 * 60 * 60 * 1000;
+            if (transactions.length > 0 && (!last || Date.now() - last >= days7)) {
+                text.textContent = 'Data safe rakhne ke liye JSON backup download kar lein.';
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+            } else {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }
+        }
+
+        function dismissBackupBanner() {
+            const banner = document.getElementById('backupReminderBanner');
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+        }
+
+        function exportBackupJSON() {
+            const payload = { shop: 'Radhe Radhe Jewellers', exportedAt: new Date().toISOString(), items, transactions };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `radhe-radhe-jewellers-backup-${formatDisplayDate(selectedDate)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            localStorage.setItem(STORAGE_KEY_LAST_BACKUP, String(Date.now()));
+            checkBackupReminder();
+            showToast('Backup JSON download ho gaya!');
+        }
+
+        function triggerRestoreJSON() {
+            const input = document.getElementById('restoreFileInput');
+            input.value = '';
+            input.click();
         }
 
         function renderAll() {
@@ -718,75 +671,64 @@
             document.getElementById('tableDateSubtitle').textContent = `Hisab for ${ddmmyyyy}`;
             document.getElementById('todayLogSubtitle').textContent = `Entries on ${ddmmyyyy}`;
 
-            let totalItemsCount = 0, totalSilverWeight = 0, totalGoldWeight = 0, totalGoldItems = 0, todayOutQty = 0, todayOutWeight = 0;
+            let totalItems = 0, silverW = 0, goldW = 0, goldQty = 0, outQty = 0, outW = 0;
             const tbody = document.getElementById('stockTableBody');
             tbody.innerHTML = '';
 
-            items.forEach(item => {
+            items.forEach((item) => {
                 const snap = getItemSnapshotForDate(item, selectedDate);
-                totalItemsCount += Math.max(0, snap.remainingQty);
-                if (item.metal === 'Silver') totalSilverWeight += snap.remainingWeight;
-                else { totalGoldWeight += snap.remainingWeight; totalGoldItems += Math.max(0, snap.remainingQty); }
-                todayOutQty += snap.outQty;
-                todayOutWeight += snap.outWeight;
+                totalItems += Math.max(0, snap.remainingQty);
+                if (item.metal === 'Silver') silverW += snap.remainingWeight;
+                else { goldW += snap.remainingWeight; goldQty += Math.max(0, snap.remainingQty); }
+                outQty += snap.outQty;
+                outW += snap.outWeight;
 
                 const isLow = snap.remainingQty <= 5;
-                const metalBadge = item.metal === 'Gold'
-                    ? `<span class="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200">Gold</span>`
-                    : `<span class="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700 border border-slate-200">Silver</span>`;
-                const lowBadge = isLow ? `<span class="ml-1.5 inline-flex rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">Low</span>` : '';
-
                 const tr = document.createElement('tr');
-                tr.className = isLow ? 'bg-rose-50/40 hover:bg-rose-50/70 transition' : 'hover:bg-slate-50/80 transition';
+                tr.className = isLow ? 'bg-rose-50/40' : 'hover:bg-slate-50/80';
                 tr.innerHTML = `
-                    <td class="px-5 py-3.5"><div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-900">${item.name}</span>${metalBadge}${lowBadge}</div></td>
-                    <td class="px-3 py-3.5 text-right tabular-nums"><div class="font-semibold text-slate-700">${snap.openingQty} <span class="text-xs font-normal text-slate-500">${item.unit}</span></div><div class="text-xs text-slate-500">${formatWeight(snap.openingWeight)} g</div></td>
-                    <td class="px-3 py-3.5 text-right tabular-nums">${snap.inQty > 0 ? `<div class="font-bold text-emerald-700">+${snap.inQty} <span class="text-xs font-normal">${item.unit}</span></div><div class="text-xs text-emerald-600">+${formatWeight(snap.inWeight)} g</div>` : `<span class="text-slate-300">&mdash;</span>`}</td>
-                    <td class="px-3 py-3.5 text-right tabular-nums">${snap.outQty > 0 ? `<div class="font-bold text-rose-700">-${snap.outQty} <span class="text-xs font-normal">${item.unit}</span></div><div class="text-xs text-rose-600">-${formatWeight(snap.outWeight)} g</div>` : `<span class="text-slate-300">&mdash;</span>`}</td>
-                    <td class="px-5 py-3.5 text-right bg-amber-50/40 tabular-nums"><div class="text-base font-extrabold ${isLow ? 'text-rose-700' : 'text-amber-900'}">${snap.remainingQty} <span class="text-xs font-semibold">${item.unit}</span></div><div class="text-xs font-semibold ${isLow ? 'text-rose-600' : 'text-amber-800/80'}">${formatWeight(snap.remainingWeight)} g</div></td>
+                    <td class="px-5 py-3.5 font-bold text-slate-900">${item.name} <span class="ml-1 rounded-full px-2 py-0.5 text-[10px] ${item.metal === 'Gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${item.metal}</span></td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">${snap.openingQty} ${item.unit}<div class="text-xs text-slate-500">${formatWeight(snap.openingWeight)} g</div></td>
+                    <td class="px-3 py-3.5 text-right tabular-nums text-emerald-700">${snap.inQty > 0 ? `+${snap.inQty} ${item.unit}` : '—'}</td>
+                    <td class="px-3 py-3.5 text-right tabular-nums text-rose-700">${snap.outQty > 0 ? `-${snap.outQty} ${item.unit}` : '—'}</td>
+                    <td class="px-5 py-3.5 text-right bg-amber-50/40 tabular-nums font-extrabold ${isLow ? 'text-rose-700' : 'text-amber-900'}">${snap.remainingQty} ${item.unit}<div class="text-xs font-semibold">${formatWeight(snap.remainingWeight)} g</div></td>
                 `;
                 tbody.appendChild(tr);
             });
 
-            document.getElementById('sumTotalItems').textContent = totalItemsCount;
-            document.getElementById('sumSilverWeight').textContent = formatWeight(totalSilverWeight);
-            document.getElementById('sumSilverKg').textContent = `${(totalSilverWeight / 1000).toFixed(3)} kg bacha hai`;
-            document.getElementById('sumGoldWeight').textContent = formatWeight(totalGoldWeight);
-            document.getElementById('sumGoldItems').textContent = `${totalGoldItems} pcs bacha hai`;
-            document.getElementById('sumTodayOutQty').textContent = todayOutQty;
-            document.getElementById('sumTodayOutWeight').textContent = `${formatWeight(todayOutWeight)} g Sale Out`;
+            document.getElementById('sumTotalItems').textContent = totalItems;
+            document.getElementById('sumSilverWeight').textContent = formatWeight(silverW);
+            document.getElementById('sumSilverKg').textContent = `${(silverW / 1000).toFixed(3)} kg bacha hai`;
+            document.getElementById('sumGoldWeight').textContent = formatWeight(goldW);
+            document.getElementById('sumGoldItems').textContent = `${goldQty} pcs bacha hai`;
+            document.getElementById('sumTodayOutQty').textContent = outQty;
+            document.getElementById('sumTodayOutWeight').textContent = `${formatWeight(outW)} g Sale Out`;
 
-            renderTodayLog(); updateSelectedItemHint(); checkBackupReminder();
-            if (!document.getElementById('viewHistory').classList.contains('hidden')) renderHistory();
-            if (!document.getElementById('viewItems').classList.contains('hidden')) renderManageItems();
+            renderTodayLog();
+            updateSelectedItemHint();
+            checkBackupReminder();
         }
 
         function renderTodayLog() {
             const container = document.getElementById('todayLogContainer');
-            const todayTxns = transactions.filter(t => t.date === selectedDate).sort((a, b) => b.createdAt - a.createdAt);
-            document.getElementById('todayLogCount').textContent = `${todayTxns.length} ${todayTxns.length === 1 ? 'entry' : 'entries'}`;
-            if (todayTxns.length === 0) {
-                container.innerHTML = `<div class="px-5 py-8 text-center"><p class="text-sm font-semibold text-slate-600">Is tareekh par abhi koi entry nahi hui hai.</p></div>`;
+            const list = transactions.filter((t) => t.date === selectedDate).sort((a, b) => b.createdAt - a.createdAt);
+            document.getElementById('todayLogCount').textContent = `${list.length} entries`;
+            if (!list.length) {
+                container.innerHTML = `<div class="px-5 py-8 text-center text-sm text-slate-500">Is tareekh par koi entry nahi hai.</div>`;
                 return;
             }
-            container.innerHTML = todayTxns.map(t => {
-                const item = items.find(i => i.id === t.itemId);
-                const itemName = item ? item.name : t.itemName || 'Item';
-                const unit = item ? item.unit : 'pcs';
+            container.innerHTML = list.map((t) => {
+                const item = items.find((i) => i.id === t.itemId);
                 const isOut = t.type === 'OUT';
                 return `
-                    <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 transition">
-                        <div class="flex items-start gap-3 min-w-0">
-                            <span class="mt-0.5 inline-flex shrink-0 items-center rounded-lg px-2 py-1 text-[10px] font-extrabold uppercase ${isOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOut ? 'Sale Out' : 'Stock In'}</span>
-                            <div class="min-w-0">
-                                <div class="font-bold text-slate-900 text-sm truncate">${itemName}</div>
-                                <div class="text-xs text-slate-500"><span class="font-semibold text-slate-700">${isOut ? '-' : '+'}${t.qty} ${unit}</span> &bull; <span class="font-semibold text-slate-700">${formatWeight(t.weight)} g</span> &bull; <span>${t.timeLabel || ''}</span></div>
-                                ${t.note ? `<div class="mt-0.5 text-xs text-amber-800 bg-amber-50 rounded px-1.5 py-0.5 inline-block">${t.note}</div>` : ''}
-                            </div>
+                    <div class="flex items-center justify-between gap-3 px-5 py-3.5">
+                        <div>
+                            <span class="rounded px-2 py-0.5 text-[10px] font-extrabold uppercase ${isOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOut ? 'Sale Out' : 'Stock In'}</span>
+                            <span class="ml-2 font-bold text-slate-900">${item ? item.name : 'Item'}</span>
+                            <span class="ml-2 text-xs text-slate-600">${t.qty} ${item ? item.unit : 'pcs'} • ${formatWeight(t.weight)} g</span>
+                            ${t.note ? `<span class="ml-2 text-xs text-amber-800">(${t.note})</span>` : ''}
                         </div>
-                        <button onclick="askDeleteTxn('${t.id}')" class="no-print shrink-0 rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        </button>
+                        <button type="button" onclick="askDeleteTxn('${t.id}')" class="rounded-lg px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50">Delete</button>
                     </div>
                 `;
             }).join('');
@@ -794,126 +736,147 @@
 
         function renderHistory() {
             const container = document.getElementById('historyContainer');
-            if (transactions.length === 0) {
-                container.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><p class="text-base font-bold text-slate-700">Abhi tak koi transaction record nahi hai</p></div>`;
+            if (!transactions.length) {
+                container.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Koi record nahi hai.</div>`;
                 return;
             }
             const grouped = {};
-            transactions.forEach(t => { if (!grouped[t.date]) grouped[t.date] = []; grouped[t.date].push(t); });
-            const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
-            container.innerHTML = sortedDates.map(date => {
-                const dayTxns = grouped[date].sort((a, b) => b.createdAt - a.createdAt);
-                const dayOutW = dayTxns.filter(t => t.type === 'OUT').reduce((s, t) => s + Number(t.weight), 0);
-                const dayInW = dayTxns.filter(t => t.type === 'IN').reduce((s, t) => s + Number(t.weight), 0);
-                return `
-                    <div class="card-shadow overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-b border-slate-200 px-5 py-3">
-                            <button onclick="selectedDate='${date}'; document.getElementById('selectedDate').value='${date}'; document.getElementById('entryDate').value='${date}'; switchTab('dashboard'); renderAll();" class="text-sm font-extrabold text-slate-900 hover:text-amber-700 transition tabular-nums">${formatDisplayDate(date)}</button>
-                            <div class="flex items-center gap-3 text-xs font-bold tabular-nums"><span class="text-emerald-700">In: ${formatWeight(dayInW)} g</span><span class="text-rose-700">Out: ${formatWeight(dayOutW)} g</span></div>
-                        </div>
-                        <div class="divide-y divide-slate-100">
-                            ${dayTxns.map(t => {
-                                const item = items.find(i => i.id === t.itemId);
-                                const itemName = item ? item.name : t.itemName || 'Item';
-                                const unit = item ? item.unit : 'pcs';
-                                const isOut = t.type === 'OUT';
-                                return `<div class="flex items-center justify-between gap-3 px-5 py-3 text-sm"><div class="flex flex-wrap items-center gap-2"><span class="rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${isOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOut ? 'Sale Out' : 'Stock In'}</span><span class="font-bold text-slate-900">${itemName}</span><span class="text-slate-600 tabular-nums">${t.qty} ${unit} (${formatWeight(t.weight)} g)</span>${t.note ? `<span class="text-xs text-slate-500">&bull; ${t.note}</span>` : ''}</div><div class="flex items-center gap-3 shrink-0"><span class="text-xs text-slate-400">${t.timeLabel || ''}</span><button onclick="askDeleteTxn('${t.id}')" class="no-print text-slate-400 hover:text-rose-600"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></div></div>`;
-                            }).join('')}
-                        </div>
+            transactions.forEach((t) => { (grouped[t.date] = grouped[t.date] || []).push(t); });
+            const dates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+            container.innerHTML = dates.map((d) => `
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                    <div class="bg-slate-50 px-5 py-3 font-extrabold text-sm text-slate-900 tabular-nums">${formatDisplayDate(d)}</div>
+                    <div class="divide-y divide-slate-100">
+                        ${grouped[d].map((t) => {
+                            const item = items.find((i) => i.id === t.itemId);
+                            return `<div class="flex items-center justify-between px-5 py-3 text-sm"><span><b>${item ? item.name : 'Item'}</b> — ${t.type} ${t.qty} (${formatWeight(t.weight)} g)</span><button type="button" onclick="askDeleteTxn('${t.id}')" class="text-xs font-bold text-rose-600">Delete</button></div>`;
+                        }).join('')}
                     </div>
-                `;
-            }).join('');
+                </div>
+            `).join('');
         }
 
         function renderManageItems() {
             const tbody = document.getElementById('manageItemsTableBody');
-            if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-500">Koi item nahi hai.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = items.map(item => {
-                const txnCount = transactions.filter(t => t.itemId === item.id).length;
-                return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="px-5 py-3.5 font-bold text-slate-900">${item.name}${txnCount > 0 ? `<span class="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">${txnCount} entries</span>` : ''}</td>
-                        <td class="px-3 py-3.5"><span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold ${item.metal === 'Gold' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${item.metal}</span></td>
-                        <td class="px-3 py-3.5 text-slate-600 font-medium">${item.unit}</td>
-                        <td class="px-3 py-3.5 text-right tabular-nums"><div class="font-bold text-slate-900">${item.openingQty} ${item.unit}</div><div class="text-xs text-slate-500">${formatWeight(item.openingWeight)} g</div></td>
-                        <td class="px-5 py-3.5 text-right no-print"><div class="inline-flex items-center gap-2"><button onclick="openEditItemModal('${item.id}')" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition">Edit</button><button onclick="askDeleteItem('${item.id}')" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">Delete</button></div></td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = items.map((item) => `
+                <tr>
+                    <td class="px-5 py-3.5 font-bold text-slate-900">${item.name}</td>
+                    <td class="px-3 py-3.5">${item.metal}</td>
+                    <td class="px-3 py-3.5">${item.unit}</td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">${item.openingQty} ${item.unit} (${formatWeight(item.openingWeight)} g)</td>
+                    <td class="px-5 py-3.5 text-right no-print">
+                        <button type="button" onclick="openEditItemModal('${item.id}')" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Edit</button>
+                        <button type="button" onclick="askDeleteItem('${item.id}')" class="ml-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         function openConfirmModal(title, text, actionFn) {
             document.getElementById('confirmTitle').textContent = title;
             document.getElementById('confirmText').textContent = text;
             pendingConfirmAction = actionFn;
-            const modal = document.getElementById('confirmModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            const m = document.getElementById('confirmModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
         }
 
         function closeConfirmModal() {
             pendingConfirmAction = null;
-            const modal = document.getElementById('confirmModal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
+            const m = document.getElementById('confirmModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
         }
 
-        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-            if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
-            closeConfirmModal();
-        });
-
-        function askDeleteTxn(txnId) {
-            openConfirmModal('Entry Hatayein?', 'Kya aap sach mein yeh entry delete karna chahte hain?', () => {
-                transactions = transactions.filter(t => t.id !== txnId);
+        function askDeleteTxn(id) {
+            openConfirmModal('Entry Hatayein?', 'Kya aap yeh entry delete karna chahte hain?', () => {
+                transactions = transactions.filter((t) => t.id !== id);
                 saveState(true); renderAll(); showToast('Entry delete ho gayi!');
             });
         }
 
-        function askDeleteItem(itemId) {
-            const item = items.find(i => i.id === itemId);
+        function askDeleteItem(id) {
+            const item = items.find((i) => i.id === id);
             if (!item) return;
-            const txnCount = transactions.filter(t => t.itemId === itemId).length;
-            openConfirmModal(`"${item.name}" Delete Karein?`, txnCount > 0 ? `Is item ki ${txnCount} purani entries bhi delete ho jayengi.` : `Kya aap "${item.name}" ko hatana chahte hain?`, () => {
-                items = items.filter(i => i.id !== itemId);
-                transactions = transactions.filter(t => t.itemId !== itemId);
-                saveState(true); populateItemDropdown(); renderAll(); showToast(`${item.name} delete ho gaya!`);
+            openConfirmModal(`"${item.name}" Delete Karein?`, 'Is item ki entries bhi hat jayengi.', () => {
+                items = items.filter((i) => i.id !== id);
+                transactions = transactions.filter((t) => t.itemId !== id);
+                saveState(true); populateItemDropdown(); renderAll(); renderManageItems(); showToast('Item delete ho gaya!');
             });
         }
 
         function openAddItemModal() {
             document.getElementById('editItemId').value = '';
             document.getElementById('itemModalTitle').textContent = 'Naya Jewellery Item Jodein';
-            document.getElementById('itemSubmitBtn').textContent = 'Item Add Karein';
             document.getElementById('itemForm').reset();
-            document.getElementById('itemQtyInput').value = '0';
-            document.getElementById('itemWeightInput').value = '0';
-            const modal = document.getElementById('itemModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            const m = document.getElementById('itemModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
         }
 
-        function openEditItemModal(itemId) {
-            const item = items.find(i => i.id === itemId);
+        function openEditItemModal(id) {
+            const item = items.find((i) => i.id === id);
             if (!item) return;
             document.getElementById('editItemId').value = item.id;
             document.getElementById('itemModalTitle').textContent = 'Item Edit Karein';
-            document.getElementById('itemSubmitBtn').textContent = 'Changes Save Karein';
             document.getElementById('itemNameInput').value = item.name;
             document.getElementById('itemMetalInput').value = item.metal;
             document.getElementById('itemUnitInput').value = item.unit;
             document.getElementById('itemQtyInput').value = item.openingQty;
             document.getElementById('itemWeightInput').value = item.openingWeight;
-            const modal = document.getElementById('itemModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            const m = document.getElementById('itemModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
         }
 
         function closeItemModal() {
-            const modal = document.getElementById('itemModal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-            document.getElementById('itemForm').reset();
-            document.getElementById('editItemId').value = '';
+            const m = document.getElementById('itemModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
         }
+
+        // Event Listeners
+        document.getElementById('tabEmail').addEventListener('click', () => setAuthTab('email'));
+        document.getElementById('tabPhone').addEventListener('click', () => setAuthTab('phone'));
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+            if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+            closeConfirmModal();
+        });
+
+        document.getElementById('selectedDate').addEventListener('change', (e) => {
+            selectedDate = e.target.value || BASE_DATE;
+            document.getElementById('entryDate').value = selectedDate;
+            renderAll();
+        });
+        document.getElementById('entryDate').addEventListener('change', () => {
+            syncDateBadges();
+            updateSelectedItemHint();
+        });
+        document.getElementById('entryItem').addEventListener('change', updateSelectedItemHint);
+
+        document.getElementById('entryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const itemId = document.getElementById('entryItem').value;
+            const date = document.getElementById('entryDate').value || selectedDate;
+            const qty = Number(document.getElementById('entryQty').value);
+            const weight = Number(document.getElementById('entryWeight').value);
+            const note = document.getElementById('entryNote').value.trim();
+            const errEl = document.getElementById('entryError');
+            if (!itemId || qty <= 0 || weight <= 0) {
+                errEl.textContent = 'Sahi quantity aur weight dalein.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            transactions.push({
+                id: 'txn_' + Date.now(),
+                itemId, date, type: entryType, qty, weight, note,
+                createdAt: Date.now()
+            });
+            saveState(true);
+            selectedDate = date;
+            document.getElementById('selectedDate').value = selectedDate;
+            document.getElementById('entryQty').value = '';
+            document.getElementById('entryWeight').value = '';
+            document.getElementById('entryNote').value = '';
+            renderAll();
+            showToast('Entry save ho gayi!');
+        });
 
         document.getElementById('itemForm').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -921,34 +884,132 @@
             const name = document.getElementById('itemNameInput').value.trim();
             const metal = document.getElementById('itemMetalInput').value;
             const unit = document.getElementById('itemUnitInput').value;
-            const qty = parseInt(document
-                                 // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+            const openingQty = Number(document.getElementById('itemQtyInput').value) || 0;
+            const openingWeight = Number(document.getElementById('itemWeightInput').value) || 0;
+            if (!name) return;
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAX8Nz0kCwuJq7ctOsNKaGchX8cGv17o-Q",
-  authDomain: "radhey-radhey-jewellers.firebaseapp.com",
-  projectId: "radhey-radhey-jewellers",
-  storageBucket: "radhey-radhey-jewellers.firebasestorage.app",
-  messagingSenderId: "532413610140",
-  appId: "1:532413610140:web:ad73f2eeb2eed4baa15559",
-  measurementId: "G-ZF0N9D8F7B"
-};
+            if (editId) {
+                const idx = items.findIndex((i) => i.id === editId);
+                if (idx !== -1) items[idx] = { ...items[idx], name, metal, unit, openingQty, openingWeight };
+            } else {
+                items.push({ id: 'item_' + Date.now(), name, metal, unit, openingQty, openingWeight });
+            }
+            saveState(true);
+            closeItemModal();
+            populateItemDropdown();
+            renderAll();
+            renderManageItems();
+            showToast('Item save ho gaya!');
+        });
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-document.getElementById('tabEmail').addEventListener('click', () => {
-    document.getElementById('panelEmail').classList.remove('hidden');
-    document.getElementById('panelPhone').classList.add('hidden');
-});
+        document.getElementById('restoreFileInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(String(reader.result || ''));
+                    if (!Array.isArray(data.items) || !Array.isArray(data.transactions)) {
+                        showToast('Invalid JSON backup.', 'error');
+                        return;
+                    }
+                    items = data.items;
+                    transactions = data.transactions;
+                    saveState(true);
+                    populateItemDropdown();
+                    renderAll();
+                    showToast('Backup restore ho gaya!');
+                } catch (_) {
+                    showToast('JSON read nahi ho paya.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
 
-document.getElementById('tabPhone').addEventListener('click', () => {
-    document.getElementById('panelPhone').classList.remove('hidden');
-    document.getElementById('panelEmail').classList.add('hidden');
-});
+        // Firebase Init & Auth
+        if (typeof firebase !== 'undefined') {
+            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+            auth = firebase.auth();
+            db = firebase.firestore();
+
+            document.getElementById('emailSignInBtn').addEventListener('click', async () => {
+                try {
+                    await auth.signInWithEmailAndPassword(
+                        document.getElementById('emailInput').value.trim(),
+                        document.getElementById('passInput').value
+                    );
+                } catch (err) {
+                    setAuthMsg(err.message || 'Login fail hua.', true);
+                }
+            });
+
+            document.getElementById('emailSignUpBtn').addEventListener('click', async () => {
+                try {
+                    await auth.createUserWithEmailAndPassword(
+                        document.getElementById('emailInput').value.trim(),
+                        document.getElementById('passInput').value
+                    );
+                } catch (err) {
+                    setAuthMsg(err.message || 'Account nahi ban paya.', true);
+                }
+            });
+
+            document.getElementById('sendOtpBtn').addEventListener('click', async () => {
+                const phone = document.getElementById('phoneInput').value.trim();
+                if (!phone.startsWith('+')) {
+                    setAuthMsg('Mobile number +91 ke saath likhein.', true);
+                    return;
+                }
+                try {
+                    if (!window.recaptchaVerifier) {
+                        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
+                    }
+                    confirmationResultRef = await auth.signInWithPhoneNumber(phone, window.recaptchaVerifier);
+                    setAuthMsg('OTP bhej diya gaya hai.');
+                } catch (err) {
+                    setAuthMsg(err.message || 'OTP bhejne mein dikkat aayi.', true);
+                }
+            });
+
+            document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
+                const code = document.getElementById('otpInput').value.trim();
+                if (!confirmationResultRef || !code) {
+                    setAuthMsg('Pehle OTP mangwayein aur 6-digit code dalein.', true);
+                    return;
+                }
+                try {
+                    await confirmationResultRef.confirm(code);
+                } catch (err) {
+                    setAuthMsg('Galat OTP hai.', true);
+                }
+            });
+
+            auth.onAuthStateChanged(async (user) => {
+                if (user) {
+                    setAuthenticatedUI(true, 'Cloud: Connected');
+                    try {
+                        const doc = await db.collection('users').doc(user.uid).collection('stock').doc('state').get();
+                        if (doc.exists) {
+                            const d = doc.data() || {};
+                            if (Array.isArray(d.items)) items = d.items;
+                            if (Array.isArray(d.transactions)) transactions = d.transactions;
+                            saveState(false);
+                        }
+                    } catch (_) {}
+                    populateItemDropdown();
+                    renderAll();
+                } else {
+                    setAuthenticatedUI(false, 'Cloud: Logged Out');
+                }
+            });
+        }
+
+        // Initial Local Load
+        loadState();
+        document.getElementById('selectedDate').value = selectedDate;
+        document.getElementById('entryDate').value = selectedDate;
+        populateItemDropdown();
+        renderAll();
+    </script>
+</body>
+</html>
