@@ -943,3 +943,12 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+document.getElementById('tabEmail').addEventListener('click', () => {
+    document.getElementById('panelEmail').classList.remove('hidden');
+    document.getElementById('panelPhone').classList.add('hidden');
+});
+
+document.getElementById('tabPhone').addEventListener('click', () => {
+    document.getElementById('panelPhone').classList.remove('hidden');
+    document.getElementById('panelEmail').classList.add('hidden');
+});
